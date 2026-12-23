@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { formatCategory, formatPrice } from '~/utils/products'
+import { formatPrice } from '~/utils/products'
 
 const route = useRoute()
 const id = Number(route.params.id)
 
 const { data: product, status, error } = await useProduct(id)
 
-useHead({ title: () => `${product.value?.title ?? 'Product'} · Admin` })
+const { t, categoryName } = useI18n()
+useHead(() => ({ title: `${product.value?.title ?? t('products.colProduct')} · Admin` }))
 
 const finalPrice = computed(() =>
   product.value ? product.value.price * (1 - product.value.discountPercentage / 100) : 0,
@@ -15,11 +16,11 @@ const finalPrice = computed(() =>
 
 <template>
   <div class="page">
-    <NuxtLink to="/products" class="back">← Back to products</NuxtLink>
+    <NuxtLink to="/products" class="back">{{ t('product.back') }}</NuxtLink>
 
-    <div v-if="status === 'pending'" class="card state-box">Loading product…</div>
+    <div v-if="status === 'pending'" class="card state-box">{{ t('product.loading') }}</div>
     <div v-else-if="error || !product" class="card state-box">
-      <p>Product not found.</p>
+      <p>{{ t('product.notFound') }}</p>
     </div>
 
     <article v-else class="card detail">
@@ -29,17 +30,17 @@ const finalPrice = computed(() =>
       </div>
 
       <div class="info">
-        <p class="muted">{{ formatCategory(product.category) }} · {{ product.brand ?? 'No brand' }}</p>
+        <p class="muted">{{ categoryName(product.category) }} · {{ product.brand ?? t('common.noBrand') }}</p>
         <h1>{{ product.title }}</h1>
         <p>{{ product.description }}</p>
 
         <dl class="facts">
-          <div><dt>Price</dt><dd>{{ formatPrice(product.price) }}</dd></div>
-          <div><dt>Discount</dt><dd>{{ product.discountPercentage.toFixed(1) }}%</dd></div>
-          <div><dt>After discount</dt><dd>{{ formatPrice(finalPrice) }}</dd></div>
-          <div><dt>Rating</dt><dd>★ {{ product.rating.toFixed(2) }}</dd></div>
-          <div><dt>Stock</dt><dd>{{ product.stock }} <StockBadge :stock="product.stock" /></dd></div>
-          <div><dt>SKU</dt><dd>{{ product.sku }}</dd></div>
+          <div><dt>{{ t('product.price') }}</dt><dd>{{ formatPrice(product.price) }}</dd></div>
+          <div><dt>{{ t('product.discount') }}</dt><dd>{{ product.discountPercentage.toFixed(1) }}%</dd></div>
+          <div><dt>{{ t('product.afterDiscount') }}</dt><dd>{{ formatPrice(finalPrice) }}</dd></div>
+          <div><dt>{{ t('product.rating') }}</dt><dd>★ {{ product.rating.toFixed(2) }}</dd></div>
+          <div><dt>{{ t('product.stock') }}</dt><dd>{{ product.stock }} <StockBadge :stock="product.stock" /></dd></div>
+          <div><dt>{{ t('product.sku') }}</dt><dd>{{ product.sku }}</dd></div>
         </dl>
       </div>
     </article>

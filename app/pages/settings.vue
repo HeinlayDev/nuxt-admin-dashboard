@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { MessageKey } from '~/i18n/messages'
 import type { ThemeMode } from '~/composables/useTheme'
 
-useHead({ title: 'Settings · Admin' })
+const { t, locale, setLocale } = useI18n()
+useHead(() => ({ title: `${t('settings.title')} · Admin` }))
 
 const profile = useProfile()
 const { mode, setMode } = useTheme()
@@ -14,16 +16,17 @@ watch(() => [profile.name, profile.email], ([name, email]) => {
 })
 
 const saved = ref(false)
-const error = ref('')
+// Holds a message key, so the error shows in whichever language is picked.
+const error = ref<MessageKey | null>(null)
 
 function saveProfile() {
-  error.value = ''
+  error.value = null
   if (!form.name.trim()) {
-    error.value = 'Please enter a name.'
+    error.value = 'settings.nameRequired'
     return
   }
   if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-    error.value = 'Please enter a valid email address.'
+    error.value = 'settings.emailInvalid'
     return
   }
   profile.save({ name: form.name.trim(), email: form.email.trim() })
@@ -31,10 +34,10 @@ function saveProfile() {
   setTimeout(() => (saved.value = false), 2500)
 }
 
-const themes: { value: ThemeMode, label: string, hint: string }[] = [
-  { value: 'system', label: 'System', hint: 'Follow your device' },
-  { value: 'light', label: 'Light', hint: 'Always light' },
-  { value: 'dark', label: 'Dark', hint: 'Always dark' },
+const themes: { value: ThemeMode, label: MessageKey, hint: MessageKey }[] = [
+  { value: 'system', label: 'settings.system', hint: 'settings.systemHint' },
+  { value: 'light', label: 'settings.light', hint: 'settings.lightHint' },
+  { value: 'dark', label: 'settings.dark', hint: 'settings.darkHint' },
 ]
 </script>
 
@@ -42,37 +45,47 @@ const themes: { value: ThemeMode, label: string, hint: string }[] = [
   <div class="page narrow">
     <header class="page-head">
       <div>
-        <h1>Settings</h1>
-        <p class="muted">Saved in this browser only, since the demo has no login</p>
+        <h1>{{ t('settings.title') }}</h1>
+        <p class="muted">{{ t('settings.subtitle') }}</p>
       </div>
     </header>
 
     <section class="card">
-      <h2>Profile</h2>
+      <h2>{{ t('settings.profile') }}</h2>
       <form class="form" novalidate @submit.prevent="saveProfile">
         <label>
-          <span>Name</span>
+          <span>{{ t('settings.name') }}</span>
           <input id="profile-name" v-model="form.name" class="field" autocomplete="name">
         </label>
         <label>
-          <span>Email</span>
+          <span>{{ t('settings.email') }}</span>
           <input id="profile-email" v-model="form.email" class="field" type="email" autocomplete="email">
         </label>
-        <p v-if="error" class="error" role="alert">{{ error }}</p>
+        <p v-if="error" class="error" role="alert">{{ t(error) }}</p>
         <div class="row">
-          <button class="btn primary" type="submit">Save profile</button>
-          <span v-if="saved" class="ok" role="status">Saved</span>
+          <button class="btn primary" type="submit">{{ t('settings.save') }}</button>
+          <span v-if="saved" class="ok" role="status">{{ t('settings.saved') }}</span>
         </div>
       </form>
     </section>
 
     <section class="card">
-      <h2>Appearance</h2>
-      <div class="themes" role="radiogroup" aria-label="Theme">
-        <label v-for="t in themes" :key="t.value" class="theme" :class="{ active: mode === t.value }">
-          <input type="radio" name="theme" :value="t.value" :checked="mode === t.value" @change="setMode(t.value)">
-          <strong>{{ t.label }}</strong>
-          <span class="muted small">{{ t.hint }}</span>
+      <h2>{{ t('settings.appearance') }}</h2>
+      <div class="themes" role="radiogroup" :aria-label="t('settings.theme')">
+        <label v-for="th in themes" :key="th.value" class="theme" :class="{ active: mode === th.value }">
+          <input type="radio" name="theme" :value="th.value" :checked="mode === th.value" @change="setMode(th.value)">
+          <strong>{{ t(th.label) }}</strong>
+          <span class="muted small">{{ t(th.hint) }}</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{{ t('settings.language') }}</h2>
+      <div class="themes" role="radiogroup" :aria-label="t('settings.language')">
+        <label v-for="l in LOCALES" :key="l.value" class="theme" :class="{ active: locale === l.value }">
+          <input type="radio" name="language" :value="l.value" :checked="locale === l.value" @change="setLocale(l.value)">
+          <strong :lang="l.value">{{ l.label }}</strong>
         </label>
       </div>
     </section>

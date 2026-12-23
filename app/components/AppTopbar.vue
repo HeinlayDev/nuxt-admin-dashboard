@@ -8,6 +8,7 @@ const { data: products } = await useProducts()
 const { data: orders } = await useOrders()
 const { toggle: toggleTheme } = useTheme()
 const profile = useProfile()
+const { t, locale, toggleLocale } = useI18n()
 
 // ---- Search: sends you to /search?q=... ----
 const query = ref(typeof route.query.q === 'string' ? route.query.q : '')
@@ -23,12 +24,14 @@ const notifications = computed(() => {
     .slice(0, 4)
     .map(p => ({
       id: `p${p.id}`,
-      text: p.stock === 0 ? `${p.title} is out of stock` : `${p.title}: only ${p.stock} left`,
+      text: p.stock === 0
+        ? t('top.outOfStock', { title: p.title })
+        : t('top.onlyLeft', { title: p.title, count: p.stock }),
       to: `/products/${p.id}`,
     }))
   const pending = orders.value.filter(o => o.status === 'pending')
   const orderNote = pending.length
-    ? [{ id: 'pending', text: `${pending.length} orders are waiting to be processed`, to: '/orders?status=pending' }]
+    ? [{ id: 'pending', text: t('top.pendingOrders', { count: pending.length }), to: '/orders?status=pending' }]
     : []
   return [...orderNote, ...stock]
 })
@@ -61,17 +64,21 @@ watch(() => route.fullPath, () => {
 
 <template>
   <header ref="root" class="topbar">
-    <button class="icon-btn menu" aria-label="Open menu" @click="emit('toggle-menu')">
+    <button class="icon-btn menu" :aria-label="t('top.openMenu')" @click="emit('toggle-menu')">
       <AppIcon name="menu" />
     </button>
 
     <form class="search" role="search" @submit.prevent="submitSearch">
       <AppIcon name="search" class="search-icon" />
-      <input v-model="query" type="search" placeholder="Search products, orders, customers" aria-label="Search everything">
+      <input v-model="query" type="search" :placeholder="t('top.searchPlaceholder')" :aria-label="t('top.searchLabel')">
     </form>
 
     <div class="actions">
-      <button class="icon-btn" aria-label="Switch light or dark theme" @click="toggleTheme()">
+      <button class="lang-btn" :aria-label="t('top.switchLanguage')" @click="toggleLocale()">
+        {{ locale === 'en' ? '日本語' : 'EN' }}
+      </button>
+
+      <button class="icon-btn" :aria-label="t('top.switchTheme')" @click="toggleTheme()">
         <AppIcon name="moon" class="only-light" />
         <AppIcon name="sun" class="only-dark" />
       </button>
@@ -79,7 +86,7 @@ watch(() => route.fullPath, () => {
       <div class="menu-wrap">
         <button
           class="icon-btn"
-          aria-label="Notifications"
+          :aria-label="t('top.notifications')"
           :aria-expanded="openMenu === 'notifications'"
           @click="toggleMenu('notifications')"
         >
@@ -87,17 +94,17 @@ watch(() => route.fullPath, () => {
           <span v-if="notifications.length" class="dot">{{ notifications.length }}</span>
         </button>
         <div v-if="openMenu === 'notifications'" class="dropdown wide">
-          <p class="dropdown-title">Notifications</p>
+          <p class="dropdown-title">{{ t('top.notifications') }}</p>
           <NuxtLink v-for="n in notifications" :key="n.id" :to="n.to" class="dropdown-item">
             <AppIcon name="alert" :size="16" />
             <span>{{ n.text }}</span>
           </NuxtLink>
-          <p v-if="!notifications.length" class="muted empty">You're all caught up.</p>
+          <p v-if="!notifications.length" class="muted empty">{{ t('top.allCaughtUp') }}</p>
         </div>
       </div>
 
       <div class="menu-wrap">
-        <button class="user-btn" :aria-expanded="openMenu === 'user'" aria-label="Account menu" @click="toggleMenu('user')">
+        <button class="user-btn" :aria-expanded="openMenu === 'user'" :aria-label="t('top.accountMenu')" @click="toggleMenu('user')">
           <span class="avatar">{{ profile.initials }}</span>
           <span class="user-name">{{ profile.name }}</span>
           <AppIcon name="chevron" :size="16" />
@@ -107,8 +114,8 @@ watch(() => route.fullPath, () => {
             <strong>{{ profile.name }}</strong>
             <span class="muted small">{{ profile.email }}</span>
           </div>
-          <NuxtLink to="/settings" class="dropdown-item"><AppIcon name="settings" :size="16" /> Settings</NuxtLink>
-          <button class="dropdown-item" @click="toggleTheme()"><AppIcon name="moon" :size="16" /> Switch theme</button>
+          <NuxtLink to="/settings" class="dropdown-item"><AppIcon name="settings" :size="16" /> {{ t('nav.settings') }}</NuxtLink>
+          <button class="dropdown-item" @click="toggleTheme()"><AppIcon name="moon" :size="16" /> {{ t('top.themeItem') }}</button>
         </div>
       </div>
     </div>
@@ -150,7 +157,17 @@ watch(() => route.fullPath, () => {
   background: transparent;
   cursor: pointer;
 }
-.icon-btn:hover, .user-btn:hover { background: var(--bg); }
+.lang-btn {
+  height: 34px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.icon-btn:hover, .user-btn:hover, .lang-btn:hover { background: var(--bg); }
 .dot {
   position: absolute;
   top: 4px;

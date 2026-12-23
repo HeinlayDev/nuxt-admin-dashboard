@@ -2,10 +2,11 @@
 import type { Column } from '~/components/DataTable.vue'
 import { type CategoryStats, categoryStats, formatPrice } from '~/utils/products'
 
-useHead({ title: 'Categories · Admin' })
+const { t, categoryName } = useI18n()
+useHead(() => ({ title: `${t('categories.title')} · Admin` }))
 
 const { data: products, status } = await useProducts()
-const rows = computed(() => categoryStats(products.value))
+const rows = computed(() => categoryStats(products.value, categoryName))
 
 const table = useListTable<CategoryStats>(rows, {
   searchIn: c => [c.name],
@@ -18,37 +19,37 @@ const table = useListTable<CategoryStats>(rows, {
 })
 const { search } = table
 
-const columns: Column[] = [
-  { key: 'name', label: 'Category', sortable: true },
-  { key: 'productCount', label: 'Products', numeric: true, sortable: true },
-  { key: 'stockUnits', label: 'Units in stock', numeric: true, sortable: true },
-  { key: 'inventoryValue', label: 'Inventory value', numeric: true, sortable: true },
-  { key: 'averageRating', label: 'Avg rating', numeric: true, sortable: true },
-  { key: 'lowStock', label: 'Low stock', numeric: true, sortable: true },
-]
+const columns = computed<Column[]>(() => [
+  { key: 'name', label: t('categories.colCategory'), sortable: true },
+  { key: 'productCount', label: t('categories.colProducts'), numeric: true, sortable: true },
+  { key: 'stockUnits', label: t('categories.colUnits'), numeric: true, sortable: true },
+  { key: 'inventoryValue', label: t('categories.colValue'), numeric: true, sortable: true },
+  { key: 'averageRating', label: t('categories.colRating'), numeric: true, sortable: true },
+  { key: 'lowStock', label: t('categories.colLow'), numeric: true, sortable: true },
+])
 </script>
 
 <template>
   <div class="page">
     <header class="page-head">
       <div>
-        <h1>Categories</h1>
-        <p class="muted">Stock and value for each product category</p>
+        <h1>{{ t('categories.title') }}</h1>
+        <p class="muted">{{ t('categories.subtitle') }}</p>
       </div>
     </header>
 
     <div class="card">
       <div class="toolbar">
-        <input v-model="search" class="field grow" type="search" placeholder="Search categories" aria-label="Search categories">
+        <input v-model="search" class="field grow" type="search" :placeholder="t('categories.searchPlaceholder')" :aria-label="t('categories.searchPlaceholder')">
       </div>
-      <div v-if="status === 'pending'" class="state-box">Loading categories…</div>
+      <div v-if="status === 'pending'" class="state-box">{{ t('categories.loading') }}</div>
       <DataTable
         v-else
         :rows="table.rows.value"
         :columns="columns"
         :sort-key="table.sortKey.value"
         :sort-dir="table.sortDir.value"
-        empty-text="No categories match your search."
+        :empty-text="t('categories.empty')"
         @sort="table.toggleSort"
       >
         <template #cell-name="{ row }">

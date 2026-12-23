@@ -1,26 +1,29 @@
 <script setup lang="ts">
 // Shows how far an order has got: Placed → Processing → Shipped → Delivered.
 import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+import type { MessageKey } from '~/i18n/messages'
 import type { OrderStatus } from '~/types/store'
 
 const props = defineProps<{ status: OrderStatus }>()
+const { t } = useI18n()
 
-const STEPS: { key: OrderStatus, label: string }[] = [
-  { key: 'pending', label: 'Placed' },
-  { key: 'processing', label: 'Processing' },
-  { key: 'shipped', label: 'Shipped' },
-  { key: 'delivered', label: 'Delivered' },
+const STEPS: { key: OrderStatus, label: MessageKey }[] = [
+  { key: 'pending', label: 'order.stepPlaced' },
+  { key: 'processing', label: 'order.stepProcessing' },
+  { key: 'shipped', label: 'order.stepShipped' },
+  { key: 'delivered', label: 'order.stepDelivered' },
 ]
 
 const reached = computed(() => STEPS.findIndex(s => s.key === props.status))
 </script>
 
 <template>
-  <p v-if="status === 'cancelled'" class="cancelled">This order was cancelled.</p>
+  <p v-if="status === 'cancelled'" class="cancelled">{{ t('order.wasCancelled') }}</p>
   <ol v-else class="timeline">
     <li v-for="(step, i) in STEPS" :key="step.key" :class="{ done: i <= reached, current: i === reached }">
       <span class="marker" aria-hidden="true" />
-      {{ step.label }}
+      {{ t(step.label) }}
     </li>
   </ol>
 </template>

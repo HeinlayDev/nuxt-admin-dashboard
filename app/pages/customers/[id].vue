@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Column } from '~/components/DataTable.vue'
-import { averageOrderValue, formatDate, initials, orderTotal, withCustomerStats } from '~/utils/orders'
+import { averageOrderValue, initials, orderTotal, withCustomerStats } from '~/utils/orders'
 import { formatPrice } from '~/utils/products'
 
 const route = useRoute()
@@ -14,21 +14,22 @@ const theirOrders = computed(() =>
   orders.value.filter(o => o.customerId === id).sort((a, b) => b.date.localeCompare(a.date)),
 )
 
-useHead({ title: () => `${customer.value?.name ?? 'Customer'} · Admin` })
+const { t, date } = useI18n()
+useHead(() => ({ title: `${customer.value?.name ?? t('order.customer')} · Admin` }))
 
-const columns: Column[] = [
-  { key: 'number', label: 'Order' },
-  { key: 'date', label: 'Date' },
-  { key: 'total', label: 'Total', numeric: true },
-  { key: 'status', label: 'Status' },
-]
+const columns = computed<Column[]>(() => [
+  { key: 'number', label: t('orders.colOrder') },
+  { key: 'date', label: t('orders.colDate') },
+  { key: 'total', label: t('orders.colTotal'), numeric: true },
+  { key: 'status', label: t('orders.colStatus') },
+])
 </script>
 
 <template>
   <div class="page">
-    <NuxtLink to="/customers" class="back">← Back to customers</NuxtLink>
+    <NuxtLink to="/customers" class="back">{{ t('customer.back') }}</NuxtLink>
 
-    <div v-if="!customer" class="card state-box">Customer not found.</div>
+    <div v-if="!customer" class="card state-box">{{ t('customer.notFound') }}</div>
 
     <template v-else>
       <section class="card profile">
@@ -36,23 +37,23 @@ const columns: Column[] = [
         <div>
           <h1>{{ customer.name }}</h1>
           <p class="muted">{{ customer.email }} · {{ customer.phone }}</p>
-          <p class="muted">{{ customer.city }}, {{ customer.country }} · customer since {{ formatDate(customer.joined) }}</p>
+          <p class="muted">{{ customer.city }}, {{ customer.country }} · {{ t('customer.since', { date: date(customer.joined) }) }}</p>
         </div>
       </section>
 
       <section class="stats">
-        <StatCard label="Orders" :value="customer.orderCount" />
-        <StatCard label="Total spent" :value="formatPrice(customer.totalSpent)" hint="cancelled orders not counted" />
-        <StatCard label="Average order" :value="formatPrice(averageOrderValue(theirOrders))" />
-        <StatCard label="Last order" :value="customer.lastOrder ? formatDate(customer.lastOrder) : 'None'" />
+        <StatCard :label="t('customer.orders')" :value="customer.orderCount" />
+        <StatCard :label="t('customer.totalSpent')" :value="formatPrice(customer.totalSpent)" :hint="t('common.notCountingCancelled')" />
+        <StatCard :label="t('customer.averageOrder')" :value="formatPrice(averageOrderValue(theirOrders))" />
+        <StatCard :label="t('customer.lastOrder')" :value="customer.lastOrder ? date(customer.lastOrder) : t('customer.none')" />
       </section>
 
       <section class="card">
-        <h2>Order history</h2>
+        <h2>{{ t('customer.history') }}</h2>
         <div class="spacer" />
-        <DataTable :rows="theirOrders" :columns="columns" empty-text="This customer has no orders yet.">
+        <DataTable :rows="theirOrders" :columns="columns" :empty-text="t('customer.noHistory')">
           <template #cell-number="{ row }"><NuxtLink :to="`/orders/${row.id}`">{{ row.number }}</NuxtLink></template>
-          <template #cell-date="{ row }">{{ formatDate(row.date) }}</template>
+          <template #cell-date="{ row }">{{ date(row.date) }}</template>
           <template #cell-total="{ row }">{{ formatPrice(orderTotal(row)) }}</template>
           <template #cell-status="{ row }"><StatusBadge :status="row.status" /></template>
         </DataTable>

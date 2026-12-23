@@ -1,14 +1,30 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import ColumnChart from '~/components/ColumnChart.vue'
 import OrderTimeline from '~/components/OrderTimeline.vue'
 import StatusBadge from '~/components/StatusBadge.vue'
+import { useI18n } from '~/composables/useI18n'
+
+afterEach(() => useI18n().setLocale('en'))
 
 describe('StatusBadge', () => {
   it('shows a readable label and a class for the colour', () => {
     const wrapper = mount(StatusBadge, { props: { status: 'processing' } })
     expect(wrapper.text()).toBe('Processing')
     expect(wrapper.classes()).toContain('processing')
+  })
+})
+
+describe('Japanese labels', () => {
+  it('shows the status and timeline in Japanese, and updates when the language changes', async () => {
+    useI18n().setLocale('ja')
+    const badge = mount(StatusBadge, { props: { status: 'delivered' } })
+    expect(badge.text()).toBe('配達完了')
+    const timeline = mount(OrderTimeline, { props: { status: 'cancelled' } })
+    expect(timeline.text()).toContain('この注文はキャンセルされました。')
+    useI18n().setLocale('en')
+    await badge.vm.$nextTick()
+    expect(badge.text()).toBe('Delivered')
   })
 })
 

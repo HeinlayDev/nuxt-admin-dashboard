@@ -1,31 +1,36 @@
 <script setup lang="ts">
 import type { IconName } from '~/components/AppIcon.vue'
+import { useI18n } from '~/composables/useI18n'
+import type { MessageKey } from '~/i18n/messages'
 
 defineProps<{ open?: boolean }>()
 
-interface NavLink { to: string, label: string, icon: IconName }
+const { t } = useI18n()
+
+interface NavLink { to: string, label: MessageKey, icon: IconName }
 
 // Menu sections. Add a page here and in app/pages/ to show it in the sidebar.
-const sections: { title: string, links: NavLink[] }[] = [
+// Labels are translation keys (see app/i18n/messages.ts).
+const sections: { title: MessageKey, links: NavLink[] }[] = [
   {
-    title: 'Overview',
+    title: 'nav.overview',
     links: [
-      { to: '/', label: 'Dashboard', icon: 'dashboard' },
-      { to: '/analytics', label: 'Analytics', icon: 'chart' },
+      { to: '/', label: 'nav.dashboard', icon: 'dashboard' },
+      { to: '/analytics', label: 'nav.analytics', icon: 'chart' },
     ],
   },
   {
-    title: 'Store',
+    title: 'nav.store',
     links: [
-      { to: '/orders', label: 'Orders', icon: 'cart' },
-      { to: '/products', label: 'Products', icon: 'box' },
-      { to: '/categories', label: 'Categories', icon: 'tag' },
-      { to: '/customers', label: 'Customers', icon: 'users' },
+      { to: '/orders', label: 'nav.orders', icon: 'cart' },
+      { to: '/products', label: 'nav.products', icon: 'box' },
+      { to: '/categories', label: 'nav.categories', icon: 'tag' },
+      { to: '/customers', label: 'nav.customers', icon: 'users' },
     ],
   },
   {
-    title: 'Account',
-    links: [{ to: '/settings', label: 'Settings', icon: 'settings' }],
+    title: 'nav.account',
+    links: [{ to: '/settings', label: 'nav.settings', icon: 'settings' }],
   },
 ]
 </script>
@@ -36,9 +41,9 @@ const sections: { title: string, links: NavLink[] }[] = [
       <span class="logo">A</span>
       <strong>Admin</strong>
     </NuxtLink>
-    <nav aria-label="Main">
+    <nav :aria-label="t('app.title')">
       <div v-for="section in sections" :key="section.title" class="section">
-        <p class="section-title">{{ section.title }}</p>
+        <p class="section-title">{{ t(section.title) }}</p>
         <NuxtLink
           v-for="link in section.links"
           :key="link.to"
@@ -48,11 +53,11 @@ const sections: { title: string, links: NavLink[] }[] = [
           :active-class="link.to === '/' ? undefined : 'active'"
         >
           <AppIcon :name="link.icon" />
-          {{ link.label }}
+          {{ t(link.label) }}
         </NuxtLink>
       </div>
     </nav>
-    <p class="note muted">Products: DummyJSON · Orders: sample data</p>
+    <p class="note muted">{{ t('app.dataNote') }}</p>
   </aside>
 </template>
 

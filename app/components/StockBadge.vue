@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 import { getStockStatus } from '~/utils/products'
 
 const props = defineProps<{ stock: number }>()
+const { t } = useI18n()
 
-const LABELS = { in: 'In stock', low: 'Low stock', out: 'Out of stock' } as const
 const status = computed(() => getStockStatus(props.stock))
 </script>
 
 <template>
-  <span class="badge" :class="status">{{ LABELS[status] }}</span>
+  <span class="badge" :class="status">{{ t(`stock.${status}`) }}</span>
 </template>
 
 <style scoped>

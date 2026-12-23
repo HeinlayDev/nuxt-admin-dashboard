@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { DonutSegment } from '~/components/DonutChart.vue'
-import { formatDate, orderTotal, totalRevenue } from '~/utils/orders'
+import { orderTotal, totalRevenue } from '~/utils/orders'
 import { countByCategory, countByStockStatus, formatPrice, summarize } from '~/utils/products'
 
-useHead({ title: 'Dashboard · Admin' })
+const { t, date, categoryName } = useI18n()
+useHead(() => ({ title: `${t('dash.title')} · Admin` }))
 
 const { data: products, status, error, refresh } = await useProducts()
 const { data: orders } = await useOrders()
@@ -12,17 +13,17 @@ const { data: customers } = await useCustomers()
 const revenue = computed(() => totalRevenue(orders.value))
 const openOrders = computed(() => orders.value.filter(o => ['pending', 'processing'].includes(o.status)).length)
 const recentOrders = computed(() => [...orders.value].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6))
-const customerName = (id: number) => customers.value.find(c => c.id === id)?.name ?? 'Unknown customer'
+const customerName = (id: number) => customers.value.find(c => c.id === id)?.name ?? t('orders.unknownCustomer')
 
 const summary = computed(() => summarize(products.value))
-const byCategory = computed(() => countByCategory(products.value).slice(0, 8))
+const byCategory = computed(() => countByCategory(products.value, categoryName).slice(0, 8))
 
 const stockSegments = computed<DonutSegment[]>(() => {
   const counts = countByStockStatus(products.value)
   return [
-    { label: 'In stock', value: counts.in, color: 'var(--good)' },
-    { label: 'Low stock', value: counts.low, color: 'var(--warn)' },
-    { label: 'Out of stock', value: counts.out, color: 'var(--bad)' },
+    { label: t('stock.in'), value: counts.in, color: 'var(--good)' },
+    { label: t('stock.low'), value: counts.low, color: 'var(--warn)' },
+    { label: t('stock.out'), value: counts.out, color: 'var(--bad)' },
   ]
 })
 
@@ -34,56 +35,56 @@ const topRated = computed(() =>
 <template>
   <div class="page">
     <header>
-      <h1>Dashboard</h1>
-      <p class="muted">Store overview from the product catalogue.</p>
+      <h1>{{ t('dash.title') }}</h1>
+      <p class="muted">{{ t('dash.subtitle') }}</p>
     </header>
 
-    <div v-if="status === 'pending'" class="card state-box">Loading products…</div>
+    <div v-if="status === 'pending'" class="card state-box">{{ t('common.loadingProducts') }}</div>
     <div v-else-if="error" class="card state-box">
-      <p>Could not load products: {{ error.message }}</p>
-      <button class="btn" @click="refresh()">Try again</button>
+      <p>{{ t('common.couldNotLoad', { message: error.message }) }}</p>
+      <button class="btn" @click="refresh()">{{ t('common.tryAgain') }}</button>
     </div>
 
     <template v-else>
       <section class="stats">
-        <StatCard label="Revenue" :value="formatPrice(revenue)" hint="Jul to Dec, sample orders" />
-        <StatCard label="Open orders" :value="openOrders" hint="pending or processing" />
-        <StatCard label="Orders" :value="orders.length" />
-        <StatCard label="Customers" :value="customers.length" />
-        <StatCard label="Products" :value="summary.totalProducts" />
-        <StatCard label="Inventory value" :value="formatPrice(summary.inventoryValue)" hint="price × stock" />
-        <StatCard label="Average rating" :value="summary.averageRating.toFixed(2)" hint="out of 5" />
+        <StatCard :label="t('dash.revenue')" :value="formatPrice(revenue)" :hint="t('dash.revenueHint')" />
+        <StatCard :label="t('dash.openOrders')" :value="openOrders" :hint="t('dash.openOrdersHint')" />
+        <StatCard :label="t('dash.orders')" :value="orders.length" />
+        <StatCard :label="t('dash.customers')" :value="customers.length" />
+        <StatCard :label="t('dash.products')" :value="summary.totalProducts" />
+        <StatCard :label="t('dash.inventoryValue')" :value="formatPrice(summary.inventoryValue)" :hint="t('dash.inventoryHint')" />
+        <StatCard :label="t('dash.averageRating')" :value="summary.averageRating.toFixed(2)" :hint="t('dash.outOf5')" />
         <StatCard
-          label="Low or out of stock"
+          :label="t('dash.lowStock')"
           :value="summary.lowStock"
-          hint="under 10 left"
+          :hint="t('dash.lowStockHint')"
           :tone="summary.lowStock ? 'warn' : 'default'"
         />
       </section>
 
       <section class="charts">
         <div class="card">
-          <h2>Products by category</h2>
-          <p class="muted small">Top {{ byCategory.length }} categories</p>
+          <h2>{{ t('dash.byCategory') }}</h2>
+          <p class="muted small">{{ t('dash.topCategories', { count: byCategory.length }) }}</p>
           <BarChart :items="byCategory" />
         </div>
         <div class="card">
-          <h2>Stock status</h2>
-          <p class="muted small">How many products need restocking</p>
-          <DonutChart :segments="stockSegments" center-label="products" />
+          <h2>{{ t('dash.stockStatus') }}</h2>
+          <p class="muted small">{{ t('dash.stockStatusHint') }}</p>
+          <DonutChart :segments="stockSegments" :center-label="t('dash.productsUnit')" />
         </div>
       </section>
 
       <section class="card">
         <div class="row-head">
-          <h2>Recent orders</h2>
-          <NuxtLink to="/orders">View all orders →</NuxtLink>
+          <h2>{{ t('dash.recentOrders') }}</h2>
+          <NuxtLink to="/orders">{{ t('dash.viewAllOrders') }}</NuxtLink>
         </div>
         <ul class="recent">
           <li v-for="o in recentOrders" :key="o.id">
             <NuxtLink :to="`/orders/${o.id}`" class="num-link">{{ o.number }}</NuxtLink>
             <span>{{ customerName(o.customerId) }}</span>
-            <span class="muted">{{ formatDate(o.date) }}</span>
+            <span class="muted">{{ date(o.date) }}</span>
             <strong>{{ formatPrice(orderTotal(o)) }}</strong>
             <StatusBadge :status="o.status" />
           </li>
@@ -92,8 +93,8 @@ const topRated = computed(() =>
 
       <section class="card">
         <div class="row-head">
-          <h2>Top rated</h2>
-          <NuxtLink to="/products">View all products →</NuxtLink>
+          <h2>{{ t('dash.topRated') }}</h2>
+          <NuxtLink to="/products">{{ t('dash.viewAllProducts') }}</NuxtLink>
         </div>
         <ol class="top">
           <li v-for="p in topRated" :key="p.id">

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useProductTable } from '~/composables/useProductTable'
-import { formatCategory } from '~/utils/products'
 
-useHead({ title: 'Products · Admin' })
+const { t, categoryName } = useI18n()
+useHead(() => ({ title: `${t('products.title')} · Admin` }))
 
 const { data: products, status, error, refresh } = await useProducts()
 const table = useProductTable(products)
@@ -18,8 +18,8 @@ if (typeof route.query.q === 'string') search.value = route.query.q
 <template>
   <div class="page">
     <header>
-      <h1>Products</h1>
-      <p class="muted">{{ table.totalCount.value }} of {{ products.length }} products</p>
+      <h1>{{ t('products.title') }}</h1>
+      <p class="muted">{{ t('products.count', { shown: table.totalCount.value, total: products.length }) }}</p>
     </header>
 
     <div class="card">
@@ -28,25 +28,23 @@ if (typeof route.query.q === 'string') search.value = route.query.q
           v-model="search"
           class="field search"
           type="search"
-          placeholder="Search by name, brand or SKU"
-          aria-label="Search products"
+          :placeholder="t('products.searchPlaceholder')"
+          :aria-label="t('products.searchLabel')"
         >
-        <select v-model="category" class="field" aria-label="Filter by category">
-          <option value="">All categories</option>
-          <option v-for="c in table.categories.value" :key="c" :value="c">{{ formatCategory(c) }}</option>
+        <select v-model="category" class="field" :aria-label="t('products.categoryLabel')">
+          <option value="">{{ t('products.allCategories') }}</option>
+          <option v-for="c in table.categories.value" :key="c" :value="c">{{ categoryName(c) }}</option>
         </select>
-        <select v-model.number="pageSize" class="field" aria-label="Rows per page">
-          <option :value="10">10 rows</option>
-          <option :value="20">20 rows</option>
-          <option :value="50">50 rows</option>
+        <select v-model.number="pageSize" class="field" :aria-label="t('products.rowsLabel')">
+          <option v-for="n in [10, 20, 50]" :key="n" :value="n">{{ t('products.rows', { count: n }) }}</option>
         </select>
-        <button v-if="search || category" class="btn" @click="table.resetFilters()">Clear</button>
+        <button v-if="search || category" class="btn" @click="table.resetFilters()">{{ t('common.clear') }}</button>
       </div>
 
-      <div v-if="status === 'pending'" class="state-box">Loading products…</div>
+      <div v-if="status === 'pending'" class="state-box">{{ t('common.loadingProducts') }}</div>
       <div v-else-if="error" class="state-box">
-        <p>Could not load products: {{ error.message }}</p>
-        <button class="btn" @click="refresh()">Try again</button>
+        <p>{{ t('common.couldNotLoad', { message: error.message }) }}</p>
+        <button class="btn" @click="refresh()">{{ t('common.tryAgain') }}</button>
       </div>
       <template v-else>
         <ProductTable
@@ -56,7 +54,7 @@ if (typeof route.query.q === 'string') search.value = route.query.q
           @sort="table.toggleSort"
         />
         <div class="footer">
-          <span class="muted">Page {{ page }} of {{ table.totalPages.value }}</span>
+          <span class="muted">{{ t('common.pageOf', { page, total: table.totalPages.value }) }}</span>
           <TablePagination v-model:page="page" :total-pages="table.totalPages.value" />
         </div>
       </template>

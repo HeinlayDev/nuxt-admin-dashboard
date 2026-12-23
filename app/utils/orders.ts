@@ -4,14 +4,6 @@ import type { ChartItem } from '~/utils/products'
 
 export const ORDER_STATUSES: OrderStatus[] = ['pending', 'processing', 'shipped', 'delivered', 'cancelled']
 
-export const STATUS_LABELS: Record<OrderStatus, string> = {
-  pending: 'Pending',
-  processing: 'Processing',
-  shipped: 'Shipped',
-  delivered: 'Delivered',
-  cancelled: 'Cancelled',
-}
-
 export function orderSubtotal(order: Order): number {
   return order.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 }
@@ -45,7 +37,8 @@ export function countByOrderStatus(orders: Order[]): Record<OrderStatus, number>
 }
 
 // Revenue per month, oldest first: [{ label: 'Jul', value: 1234.5 }, ...]
-export function revenueByMonth(orders: Order[]): ChartItem[] {
+// locale is an Intl locale such as 'en-US' or 'ja-JP' (month names follow it).
+export function revenueByMonth(orders: Order[], locale = 'en-US'): ChartItem[] {
   const totals = new Map<string, number>()
   for (const o of orders.filter(isPaid)) {
     const month = o.date.slice(0, 7) // 'YYYY-MM'
@@ -53,7 +46,7 @@ export function revenueByMonth(orders: Order[]): ChartItem[] {
   }
   return [...totals]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([month, value]) => ({ label: monthLabel(month), value: round2(value) }))
+    .map(([month, value]) => ({ label: monthLabel(month, locale), value: round2(value) }))
 }
 
 export function topProductsByRevenue(orders: Order[], limit = 5): ChartItem[] {
@@ -97,15 +90,15 @@ export function initials(name: string): string {
     .join('')
 }
 
-// '2026-12-05' -> 'Dec 5, 2026'. Parsed as UTC so the day never shifts with the time zone.
-const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-export function formatDate(isoDate: string): string {
-  return dateFormat.format(new Date(`${isoDate}T00:00:00Z`))
+// '2026-12-05' -> 'Dec 5, 2026' (en-US) or '2026年12月5日' (ja-JP).
+// Parsed as UTC so the day never shifts with the time zone.
+export function formatDate(isoDate: string, locale = 'en-US'): string {
+  return new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${isoDate}T00:00:00Z`))
 }
 
-const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
-function monthLabel(yearMonth: string): string {
-  return monthFormat.format(new Date(`${yearMonth}-01T00:00:00Z`))
+function monthLabel(yearMonth: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(`${yearMonth}-01T00:00:00Z`))
 }
 
 function round2(n: number): number {

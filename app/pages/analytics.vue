@@ -2,7 +2,6 @@
 import type { DonutSegment } from '~/components/DonutChart.vue'
 import {
   ORDER_STATUSES,
-  STATUS_LABELS,
   averageOrderValue,
   countByOrderStatus,
   revenueByMonth,
@@ -12,14 +11,15 @@ import {
 } from '~/utils/orders'
 import { formatPrice } from '~/utils/products'
 
-useHead({ title: 'Analytics · Admin' })
+const { t, locale } = useI18n()
+useHead(() => ({ title: `${t('analytics.title')} · Admin` }))
 
 const { data: orders } = await useOrders()
 const { data: customers } = await useCustomers()
 
 const revenue = computed(() => totalRevenue(orders.value))
 const aov = computed(() => averageOrderValue(orders.value))
-const monthly = computed(() => revenueByMonth(orders.value))
+const monthly = computed(() => revenueByMonth(orders.value, intlLocale(locale.value)))
 const topProducts = computed(() => topProductsByRevenue(orders.value, 6).map(p => ({ ...p, value: Math.round(p.value) })))
 const topCustomers = computed(() =>
   withCustomerStats(customers.value, orders.value).sort((a, b) => b.totalSpent - a.totalSpent).slice(0, 5),
@@ -39,7 +39,7 @@ const STATUS_COLORS = {
 
 const statusSegments = computed<DonutSegment[]>(() => {
   const counts = countByOrderStatus(orders.value)
-  return ORDER_STATUSES.map(s => ({ label: STATUS_LABELS[s], value: counts[s], color: STATUS_COLORS[s] }))
+  return ORDER_STATUSES.map(s => ({ label: t(`status.${s}`), value: counts[s], color: STATUS_COLORS[s] }))
 })
 
 const shortPrice = (n: number) => (n >= 1000 ? `$${(n / 1000).toFixed(1)}k` : `$${Math.round(n)}`)
@@ -49,43 +49,43 @@ const shortPrice = (n: number) => (n >= 1000 ? `$${(n / 1000).toFixed(1)}k` : `$
   <div class="page">
     <header class="page-head">
       <div>
-        <h1>Analytics</h1>
-        <p class="muted">Sales from July to December 2026 · sample orders</p>
+        <h1>{{ t('analytics.title') }}</h1>
+        <p class="muted">{{ t('analytics.subtitle') }}</p>
       </div>
     </header>
 
     <section class="stats">
-      <StatCard label="Revenue" :value="formatPrice(revenue)" hint="cancelled orders not counted" />
-      <StatCard label="Orders" :value="orders.length" />
-      <StatCard label="Average order value" :value="formatPrice(aov)" />
-      <StatCard label="Cancelled" :value="`${cancelRate.toFixed(1)}%`" hint="of all orders" />
+      <StatCard :label="t('analytics.revenue')" :value="formatPrice(revenue)" :hint="t('common.notCountingCancelled')" />
+      <StatCard :label="t('analytics.orders')" :value="orders.length" />
+      <StatCard :label="t('analytics.aov')" :value="formatPrice(aov)" />
+      <StatCard :label="t('analytics.cancelled')" :value="`${cancelRate.toFixed(1)}%`" :hint="t('analytics.ofAllOrders')" />
     </section>
 
     <section class="card">
-      <h2>Revenue by month</h2>
-      <p class="muted small sub">Total of paid orders each month</p>
+      <h2>{{ t('analytics.byMonth') }}</h2>
+      <p class="muted small sub">{{ t('analytics.byMonthHint') }}</p>
       <ColumnChart :items="monthly" :format="shortPrice" />
     </section>
 
     <div class="grid-2">
       <section class="card">
-        <h2>Orders by status</h2>
-        <p class="muted small sub">Where every order is right now</p>
-        <DonutChart :segments="statusSegments" center-label="orders" />
+        <h2>{{ t('analytics.byStatus') }}</h2>
+        <p class="muted small sub">{{ t('analytics.byStatusHint') }}</p>
+        <DonutChart :segments="statusSegments" :center-label="t('analytics.ordersUnit')" />
       </section>
       <section class="card">
-        <h2>Top products by revenue</h2>
-        <p class="muted small sub">In US dollars</p>
+        <h2>{{ t('analytics.topProducts') }}</h2>
+        <p class="muted small sub">{{ t('analytics.inUsd') }}</p>
         <BarChart :items="topProducts" />
       </section>
     </div>
 
     <section class="card">
-      <h2>Top customers</h2>
+      <h2>{{ t('analytics.topCustomers') }}</h2>
       <ol class="top">
         <li v-for="c in topCustomers" :key="c.id">
           <NuxtLink :to="`/customers/${c.id}`">{{ c.name }}</NuxtLink>
-          <span class="muted">{{ c.orderCount }} orders</span>
+          <span class="muted">{{ t('analytics.orderCount', { count: c.orderCount }) }}</span>
           <strong>{{ formatPrice(c.totalSpent) }}</strong>
         </li>
       </ol>

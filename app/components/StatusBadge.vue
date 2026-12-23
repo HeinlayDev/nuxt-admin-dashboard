@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import { useI18n } from '~/composables/useI18n'
 import type { OrderStatus } from '~/types/store'
-import { STATUS_LABELS } from '~/utils/orders'
 
 defineProps<{ status: OrderStatus }>()
+const { t } = useI18n()
 </script>
 
 <template>
-  <span class="badge" :class="status">{{ STATUS_LABELS[status] }}</span>
+  <span class="badge" :class="status">{{ t(`status.${status}`) }}</span>
 </template>
 
 <style scoped>

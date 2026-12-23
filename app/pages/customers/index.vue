@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Column } from '~/components/DataTable.vue'
-import { type CustomerWithStats, formatDate, initials, withCustomerStats } from '~/utils/orders'
+import { type CustomerWithStats, initials, withCustomerStats } from '~/utils/orders'
 import { formatPrice } from '~/utils/products'
 
-useHead({ title: 'Customers · Admin' })
+const { t, date } = useI18n()
+useHead(() => ({ title: `${t('customers.title')} · Admin` }))
 
 const { data: customers } = await useCustomers()
 const { data: orders } = await useOrders()
@@ -20,27 +21,27 @@ const table = useListTable<CustomerWithStats>(rows, {
 })
 const { search, page } = table
 
-const columns: Column[] = [
-  { key: 'name', label: 'Customer', sortable: true },
-  { key: 'country', label: 'Location', sortable: true },
-  { key: 'orderCount', label: 'Orders', numeric: true, sortable: true },
-  { key: 'totalSpent', label: 'Total spent', numeric: true, sortable: true },
-  { key: 'lastOrder', label: 'Last order', sortable: true },
-]
+const columns = computed<Column[]>(() => [
+  { key: 'name', label: t('customers.colCustomer'), sortable: true },
+  { key: 'country', label: t('customers.colLocation'), sortable: true },
+  { key: 'orderCount', label: t('customers.colOrders'), numeric: true, sortable: true },
+  { key: 'totalSpent', label: t('customers.colSpent'), numeric: true, sortable: true },
+  { key: 'lastOrder', label: t('customers.colLastOrder'), sortable: true },
+])
 </script>
 
 <template>
   <div class="page">
     <header class="page-head">
       <div>
-        <h1>Customers</h1>
-        <p class="muted">{{ table.totalCount.value }} customers · sample data</p>
+        <h1>{{ t('customers.title') }}</h1>
+        <p class="muted">{{ t('customers.count', { count: table.totalCount.value }) }}</p>
       </div>
     </header>
 
     <div class="card">
       <div class="toolbar">
-        <input v-model="search" class="field grow" type="search" placeholder="Search by name, email or city" aria-label="Search customers">
+        <input v-model="search" class="field grow" type="search" :placeholder="t('customers.searchPlaceholder')" :aria-label="t('customers.searchLabel')">
       </div>
 
       <DataTable
@@ -48,7 +49,7 @@ const columns: Column[] = [
         :columns="columns"
         :sort-key="table.sortKey.value"
         :sort-dir="table.sortDir.value"
-        empty-text="No customers match your search."
+        :empty-text="t('customers.empty')"
         @sort="table.toggleSort"
       >
         <template #cell-name="{ row }">
@@ -62,11 +63,11 @@ const columns: Column[] = [
         </template>
         <template #cell-country="{ row }">{{ row.city }}, {{ row.country }}</template>
         <template #cell-totalSpent="{ row }">{{ formatPrice(row.totalSpent) }}</template>
-        <template #cell-lastOrder="{ row }">{{ row.lastOrder ? formatDate(row.lastOrder) : 'No orders yet' }}</template>
+        <template #cell-lastOrder="{ row }">{{ row.lastOrder ? date(row.lastOrder) : t('customers.noOrders') }}</template>
       </DataTable>
 
       <div class="table-footer">
-        <span class="muted">Page {{ page }} of {{ table.totalPages.value }}</span>
+        <span class="muted">{{ t('common.pageOf', { page, total: table.totalPages.value }) }}</span>
         <TablePagination v-model:page="page" :total-pages="table.totalPages.value" />
       </div>
     </div>

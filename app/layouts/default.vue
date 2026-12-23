@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const menuOpen = ref(false)
 const route = useRoute()
+const { locale } = useI18n()
+
+// <html lang="..."> follows the chosen language (screen readers and Japanese fonts use it).
+useHead({ htmlAttrs: { lang: locale } })
 
 // Close the mobile menu after navigating.
 watch(() => route.fullPath, () => {

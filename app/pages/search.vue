@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { formatDate, orderTotal } from '~/utils/orders'
-import { filterProducts, formatCategory, formatPrice } from '~/utils/products'
+import { orderTotal } from '~/utils/orders'
+import { filterProducts, formatPrice } from '~/utils/products'
 
 const route = useRoute()
 const q = computed(() => (typeof route.query.q === 'string' ? route.query.q.trim() : ''))
 
-useHead({ title: () => `Search: ${q.value} · Admin` })
+const { t, date, categoryName } = useI18n()
+useHead(() => ({ title: `${t('search.title')}: ${q.value} · Admin` }))
 
 const { data: products } = await useProducts()
 const { data: orders } = await useOrders()
@@ -28,34 +29,34 @@ const total = computed(() => productHits.value.length + customerHits.value.lengt
   <div class="page">
     <header class="page-head">
       <div>
-        <h1>Search</h1>
-        <p class="muted">{{ q ? `${total} results for “${q}”` : 'Type in the search box above.' }}</p>
+        <h1>{{ t('search.title') }}</h1>
+        <p class="muted">{{ q ? t('search.results', { count: total, q }) : t('search.typeAbove') }}</p>
       </div>
     </header>
 
     <section v-if="productHits.length" class="card">
-      <h2>Products</h2>
+      <h2>{{ t('search.products') }}</h2>
       <ul class="hits">
         <li v-for="p in productHits" :key="p.id">
           <NuxtLink :to="`/products/${p.id}`">{{ p.title }}</NuxtLink>
-          <span class="muted">{{ formatCategory(p.category) }} · {{ formatPrice(p.price) }}</span>
+          <span class="muted">{{ categoryName(p.category) }} · {{ formatPrice(p.price) }}</span>
         </li>
       </ul>
     </section>
 
     <section v-if="orderHits.length" class="card">
-      <h2>Orders</h2>
+      <h2>{{ t('search.orders') }}</h2>
       <ul class="hits">
         <li v-for="o in orderHits" :key="o.id">
           <NuxtLink :to="`/orders/${o.id}`">{{ o.number }}</NuxtLink>
-          <span class="muted">{{ formatDate(o.date) }} · {{ formatPrice(orderTotal(o)) }}</span>
+          <span class="muted">{{ date(o.date) }} · {{ formatPrice(orderTotal(o)) }}</span>
           <StatusBadge :status="o.status" />
         </li>
       </ul>
     </section>
 
     <section v-if="customerHits.length" class="card">
-      <h2>Customers</h2>
+      <h2>{{ t('search.customers') }}</h2>
       <ul class="hits">
         <li v-for="c in customerHits" :key="c.id">
           <NuxtLink :to="`/customers/${c.id}`">{{ c.name }}</NuxtLink>
@@ -64,7 +65,7 @@ const total = computed(() => productHits.value.length + customerHits.value.lengt
       </ul>
     </section>
 
-    <div v-if="q && !total" class="card state-box">Nothing found. Try a product name, an order number like #1010, or a customer name.</div>
+    <div v-if="q && !total" class="card state-box">{{ t('search.nothing') }}</div>
   </div>
 </template>
 

@@ -69,11 +69,12 @@ export interface ChartItem {
   value: number
 }
 
-export function countByCategory(products: Product[]): ChartItem[] {
+// nameOf turns a slug into a display name (pass a translated one for other languages).
+export function countByCategory(products: Product[], nameOf: (slug: string) => string = formatCategory): ChartItem[] {
   const counts = new Map<string, number>()
   for (const p of products) counts.set(p.category, (counts.get(p.category) ?? 0) + 1)
   return [...counts]
-    .map(([category, value]) => ({ label: formatCategory(category), value }))
+    .map(([category, value]) => ({ label: nameOf(category), value }))
     .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label))
 }
 
@@ -110,13 +111,13 @@ export interface CategoryStats {
   lowStock: number
 }
 
-export function categoryStats(products: Product[]): CategoryStats[] {
+export function categoryStats(products: Product[], nameOf: (slug: string) => string = formatCategory): CategoryStats[] {
   return getCategories(products).map((slug) => {
     const inCategory = products.filter(p => p.category === slug)
     const s = summarize(inCategory)
     return {
       id: slug,
-      name: formatCategory(slug),
+      name: nameOf(slug),
       productCount: s.totalProducts,
       stockUnits: inCategory.reduce((sum, p) => sum + p.stock, 0),
       inventoryValue: s.inventoryValue,

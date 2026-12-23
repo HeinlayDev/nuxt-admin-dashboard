@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { formatDate, initials, itemCount, orderSubtotal, orderTotal } from '~/utils/orders'
+import { initials, itemCount, orderSubtotal, orderTotal } from '~/utils/orders'
+import { type MessageKey, en } from '~/i18n/messages'
 import { formatPrice } from '~/utils/products'
 
 const route = useRoute()
@@ -11,36 +12,50 @@ const { data: customers } = await useCustomers()
 const order = computed(() => orders.value.find(o => o.id === id))
 const customer = computed(() => customers.value.find(c => c.id === order.value?.customerId))
 
-useHead({ title: () => `Order ${order.value?.number ?? ''} · Admin` })
+const { t, date } = useI18n()
+// Payment methods are stored in English in the sample data; show them in the chosen language.
+const paymentLabel = (method: string) => {
+  const key = `payment.${method}`
+  return key in en ? t(key as MessageKey) : method
+}
+
+useHead(() => ({ title: `${t('order.title', { number: order.value?.number ?? '' })} · Admin` }))
 </script>
 
 <template>
   <div class="page">
-    <NuxtLink to="/orders" class="back">← Back to orders</NuxtLink>
+    <NuxtLink to="/orders" class="back">{{ t('order.back') }}</NuxtLink>
 
-    <div v-if="!order" class="card state-box">Order not found.</div>
+    <div v-if="!order" class="card state-box">{{ t('order.notFound') }}</div>
 
     <template v-else>
       <header class="page-head">
         <div>
-          <h1>Order {{ order.number }}</h1>
-          <p class="muted">Placed {{ formatDate(order.date) }} · {{ itemCount(order) }} items · paid by {{ order.paymentMethod }}</p>
+          <h1>{{ t('order.title', { number: order.number }) }}</h1>
+          <p class="muted">
+            {{ t('order.summary', { date: date(order.date), count: itemCount(order), method: paymentLabel(order.paymentMethod) }) }}
+          </p>
         </div>
         <StatusBadge :status="order.status" />
       </header>
 
       <section class="card">
-        <h2>Progress</h2>
+        <h2>{{ t('order.progress') }}</h2>
         <div class="spacer" />
         <OrderTimeline :status="order.status" />
       </section>
 
       <div class="layout">
         <section class="card">
-          <h2>Items</h2>
+          <h2>{{ t('order.items') }}</h2>
           <table class="items">
             <thead>
-              <tr><th>Product</th><th class="num">Price</th><th class="num">Qty</th><th class="num">Total</th></tr>
+              <tr>
+                <th>{{ t('order.colProduct') }}</th>
+                <th class="num">{{ t('order.colPrice') }}</th>
+                <th class="num">{{ t('order.colQty') }}</th>
+                <th class="num">{{ t('order.colTotal') }}</th>
+              </tr>
             </thead>
             <tbody>
               <tr v-for="item in order.items" :key="item.productId">
@@ -52,14 +67,14 @@ useHead({ title: () => `Order ${order.value?.number ?? ''} · Admin` })
             </tbody>
           </table>
           <dl class="totals">
-            <div><dt>Subtotal</dt><dd>{{ formatPrice(orderSubtotal(order)) }}</dd></div>
-            <div><dt>Shipping</dt><dd>{{ order.shipping ? formatPrice(order.shipping) : 'Free' }}</dd></div>
-            <div class="grand"><dt>Total</dt><dd>{{ formatPrice(orderTotal(order)) }}</dd></div>
+            <div><dt>{{ t('order.subtotal') }}</dt><dd>{{ formatPrice(orderSubtotal(order)) }}</dd></div>
+            <div><dt>{{ t('order.shipping') }}</dt><dd>{{ order.shipping ? formatPrice(order.shipping) : t('order.free') }}</dd></div>
+            <div class="grand"><dt>{{ t('order.total') }}</dt><dd>{{ formatPrice(orderTotal(order)) }}</dd></div>
           </dl>
         </section>
 
         <section v-if="customer" class="card customer">
-          <h2>Customer</h2>
+          <h2>{{ t('order.customer') }}</h2>
           <div class="who">
             <span class="avatar">{{ initials(customer.name) }}</span>
             <div>
@@ -68,8 +83,8 @@ useHead({ title: () => `Order ${order.value?.number ?? ''} · Admin` })
             </div>
           </div>
           <dl class="facts">
-            <div><dt>Phone</dt><dd>{{ customer.phone }}</dd></div>
-            <div><dt>Ships to</dt><dd>{{ customer.city }}, {{ customer.country }}</dd></div>
+            <div><dt>{{ t('order.phone') }}</dt><dd>{{ customer.phone }}</dd></div>
+            <div><dt>{{ t('order.shipsTo') }}</dt><dd>{{ customer.city }}, {{ customer.country }}</dd></div>
           </dl>
         </section>
       </div>

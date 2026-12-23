@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import type { Column } from '~/components/DataTable.vue'
 import type { Order, OrderStatus } from '~/types/store'
-import { ORDER_STATUSES, STATUS_LABELS, countByOrderStatus, formatDate, itemCount, orderTotal } from '~/utils/orders'
+import { ORDER_STATUSES, countByOrderStatus, itemCount, orderTotal } from '~/utils/orders'
 import { formatPrice } from '~/utils/products'
 
-useHead({ title: 'Orders · Admin' })
+const { t, date } = useI18n()
+useHead(() => ({ title: `${t('orders.title')} · Admin` }))
 
 const route = useRoute()
 const { data: orders } = await useOrders()
 const { data: customers } = await useCustomers()
 
-const customerName = (id: number) => customers.value.find(c => c.id === id)?.name ?? 'Unknown customer'
+const customerName = (id: number) => customers.value.find(c => c.id === id)?.name ?? t('orders.unknownCustomer')
 
 const table = useListTable<Order>(orders, {
   searchIn: o => [o.number, customerName(o.customerId)],
@@ -27,31 +28,31 @@ if (typeof route.query.status === 'string' && ORDER_STATUSES.includes(route.quer
 
 const counts = computed(() => countByOrderStatus(orders.value))
 const tabs = computed(() => [
-  { value: '', label: 'All', count: orders.value.length },
-  ...ORDER_STATUSES.map(s => ({ value: s, label: STATUS_LABELS[s], count: counts.value[s] })),
+  { value: '', label: t('orders.all'), count: orders.value.length },
+  ...ORDER_STATUSES.map(s => ({ value: s, label: t(`status.${s}`), count: counts.value[s] })),
 ])
 
-const columns: Column[] = [
-  { key: 'number', label: 'Order', sortable: true },
-  { key: 'date', label: 'Date', sortable: true },
-  { key: 'customer', label: 'Customer', sortable: true },
-  { key: 'items', label: 'Items', numeric: true },
-  { key: 'total', label: 'Total', numeric: true, sortable: true },
-  { key: 'status', label: 'Status', sortable: true },
-]
+const columns = computed<Column[]>(() => [
+  { key: 'number', label: t('orders.colOrder'), sortable: true },
+  { key: 'date', label: t('orders.colDate'), sortable: true },
+  { key: 'customer', label: t('orders.colCustomer'), sortable: true },
+  { key: 'items', label: t('orders.colItems'), numeric: true },
+  { key: 'total', label: t('orders.colTotal'), numeric: true, sortable: true },
+  { key: 'status', label: t('orders.colStatus'), sortable: true },
+])
 </script>
 
 <template>
   <div class="page">
     <header class="page-head">
       <div>
-        <h1>Orders</h1>
-        <p class="muted">{{ table.totalCount.value }} orders · sample data</p>
+        <h1>{{ t('orders.title') }}</h1>
+        <p class="muted">{{ t('orders.count', { count: table.totalCount.value }) }}</p>
       </div>
     </header>
 
     <div class="card">
-      <div class="tabs" role="tablist" aria-label="Filter by status">
+      <div class="tabs" role="tablist" :aria-label="t('orders.filterLabel')">
         <button
           v-for="tab in tabs"
           :key="tab.value"
@@ -66,7 +67,7 @@ const columns: Column[] = [
       </div>
 
       <div class="toolbar">
-        <input v-model="search" class="field grow" type="search" placeholder="Search by order number or customer" aria-label="Search orders">
+        <input v-model="search" class="field grow" type="search" :placeholder="t('orders.searchPlaceholder')" :aria-label="t('orders.searchLabel')">
       </div>
 
       <DataTable
@@ -74,13 +75,13 @@ const columns: Column[] = [
         :columns="columns"
         :sort-key="table.sortKey.value"
         :sort-dir="table.sortDir.value"
-        empty-text="No orders match your search."
+        :empty-text="t('orders.empty')"
         @sort="table.toggleSort"
       >
         <template #cell-number="{ row }">
           <NuxtLink :to="`/orders/${row.id}`" class="strong-link">{{ row.number }}</NuxtLink>
         </template>
-        <template #cell-date="{ row }">{{ formatDate(row.date) }}</template>
+        <template #cell-date="{ row }">{{ date(row.date) }}</template>
         <template #cell-customer="{ row }">
           <NuxtLink :to="`/customers/${row.customerId}`">{{ customerName(row.customerId) }}</NuxtLink>
         </template>
@@ -90,7 +91,7 @@ const columns: Column[] = [
       </DataTable>
 
       <div class="table-footer">
-        <span class="muted">Page {{ page }} of {{ table.totalPages.value }}</span>
+        <span class="muted">{{ t('common.pageOf', { page, total: table.totalPages.value }) }}</span>
         <TablePagination v-model:page="page" :total-pages="table.totalPages.value" />
       </div>
     </div>

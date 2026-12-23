@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from '~/composables/useI18n'
 
 const props = defineProps<{ page: number, totalPages: number }>()
 const emit = defineEmits<{ 'update:page': [page: number] }>()
+const { t } = useI18n()
 
 // Show at most 5 page numbers around the current page.
 const pages = computed(() => {
@@ -17,8 +19,8 @@ function go(target: number) {
 </script>
 
 <template>
-  <nav class="pager" aria-label="Pagination">
-    <button class="btn" :disabled="page <= 1" @click="go(page - 1)">Previous</button>
+  <nav class="pager" :aria-label="t('common.pageOf', { page, total: totalPages })">
+    <button class="btn" :disabled="page <= 1" @click="go(page - 1)">{{ t('common.previous') }}</button>
     <button
       v-for="n in pages"
       :key="n"
@@ -29,7 +31,7 @@ function go(target: number) {
     >
       {{ n }}
     </button>
-    <button class="btn" :disabled="page >= totalPages" @click="go(page + 1)">Next</button>
+    <button class="btn" :disabled="page >= totalPages" @click="go(page + 1)">{{ t('common.next') }}</button>
   </nav>
 </template>
 

@@ -13,7 +13,10 @@ A small admin dashboard built with **Nuxt 4, Vue 3 and TypeScript**, using the f
 - **Categories**: stock, inventory value and low-stock count per category, linked to the filtered product list.
 - **Customers**: search and sort by orders or money spent, plus a customer page with order history.
 - **Search**: one search box in the top bar that finds products, orders and customers.
-- **Settings**: edit the profile shown in the top bar and pick a light, dark or system theme.
+- **Settings**: edit the profile shown in the top bar, pick a light, dark or system theme,
+  and pick the language.
+- **日本語 / English**: every page, label, status, category name and date can be shown in
+  Japanese or English. Switch with the button in the top bar or in Settings; the choice is saved.
 - Grouped sidebar (collapses into a menu on phones) and a top bar with search, notifications
   (low stock and pending orders), theme switch and an account menu.
 - Unit tests for the logic, composables and components, and page tests that mount each page in Nuxt.
@@ -54,7 +57,9 @@ app/
   components/                AppSidebar, AppTopbar, AppIcon, DataTable, ProductTable,
                              TablePagination, StatCard, StatusBadge, StockBadge,
                              BarChart, ColumnChart, DonutChart, OrderTimeline
+  i18n/messages.ts           every UI text in English and Japanese, plus Japanese category names
   composables/
+    useI18n.ts               current language, t('key'), dates and category names in that language
     useProducts.ts           products: DummyJSON API or sample data
     useStore.ts              orders and customers (sample data)
     useListTable.ts          generic search / filter / sort / page state for any table
@@ -73,6 +78,7 @@ app/
     search.vue               search results
     settings.vue             profile and theme
   plugins/theme.client.ts    restores the saved theme on start
+  plugins/locale.client.ts   restores the saved language after the page has loaded
   types/                     Product, Order, Customer types
   utils/
     products.ts              pure functions for products and categories
@@ -96,6 +102,12 @@ tests/
    `DataTable` takes a list of columns and lets each page draw special cells with slots
    such as `#cell-status`.
 4. All number crunching lives in `utils/products.ts` as pure functions.
+5. Text comes from `t('key')` in `useI18n()`. The Japanese dictionary is typed as
+   `Record<MessageKey, string>`, so `pnpm typecheck` fails if a Japanese text is missing.
+   No i18n library is used: the helper is about 60 lines and works the same in unit tests.
+   The server always renders English and the saved language is applied after the page
+   loads, so the server HTML and the browser never disagree. With
+   [`@nuxtjs/i18n`](https://i18n.nuxtjs.org/) you could add `/ja/...` URLs instead.
 
 ## Testing: why Vitest and not Jest
 
@@ -110,7 +122,8 @@ There are two groups of tests, both run by `pnpm test`:
 - **unit**: plain functions, composables and components (happy-dom, no Nuxt).
 - **nuxt**: each page mounted inside a real Nuxt app with `mountSuspended` from
   `@nuxt/test-utils`, using the sample data. For example, the orders test clicks the
-  Cancelled tab and checks that only cancelled orders are left.
+  Cancelled tab and checks that only cancelled orders are left, and the Japanese tests
+  check that the pages switch language.
 
 ```bash
 pnpm test

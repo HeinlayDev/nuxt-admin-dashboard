@@ -1,6 +1,8 @@
 <script setup lang="ts" generic="T extends { id: number | string }">
 // Reusable table. Columns are config; any cell can be customised with a slot
 // named cell-<key>, e.g. <template #cell-status="{ row }">.
+import { useI18n } from '~/composables/useI18n'
+
 export interface Column {
   key: string
   label: string
@@ -17,6 +19,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{ sort: [key: string] }>()
+const { t } = useI18n()
 
 function cellValue(row: T, key: string): unknown {
   return (row as Record<string, unknown>)[key]
@@ -51,7 +54,7 @@ function cellValue(row: T, key: string): unknown {
           </td>
         </tr>
         <tr v-if="!rows.length">
-          <td :colspan="columns.length" class="empty muted">{{ emptyText ?? 'Nothing to show.' }}</td>
+          <td :colspan="columns.length" class="empty muted">{{ emptyText ?? t('common.nothingToShow') }}</td>
         </tr>
       </tbody>
     </table>
