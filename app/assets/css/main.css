@@ -1,0 +1,64 @@
+/* Design tokens. Change these few values to restyle the whole app. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f9, #0f1216);
+  --surface: light-dark(#ffffff, #171b21);
+  --ink: light-dark(#101418, #e9edf2);
+  --muted: light-dark(#5b6573, #9aa4b2);
+  --border: light-dark(#e3e6eb, #2a313a);
+  --accent: light-dark(#2457d6, #7aa2ff);
+  --accent-soft: light-dark(#e8eefc, #1d2a45);
+  --good: light-dark(#13804b, #4cc38a);
+  --warn: light-dark(#a35f00, #f0b54a);
+  --bad: light-dark(#c02c2c, #ff7a7a);
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(16 20 24 / 6%);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}
+
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1 { font-size: 26px; }
+h2 { font-size: 17px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.muted { color: var(--muted); }
+
+input, select, button { font: inherit; color: inherit; }
+
+.field {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.state-box { padding: 48px 20px; text-align: center; color: var(--muted); }
