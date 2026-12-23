@@ -11,11 +11,9 @@ watch(() => route.fullPath, () => {
 <template>
   <div class="shell">
     <AppSidebar :open="menuOpen" />
+    <div v-if="menuOpen" class="backdrop" @click="menuOpen = false" />
     <div class="content">
-      <header class="topbar">
-        <button class="btn menu" aria-label="Toggle menu" @click="menuOpen = !menuOpen">☰</button>
-        <span class="muted">Admin Dashboard</span>
-      </header>
+      <AppTopbar @toggle-menu="menuOpen = !menuOpen" />
       <main class="main">
         <slot />
       </main>
@@ -26,18 +24,11 @@ watch(() => route.fullPath, () => {
 <style scoped>
 .shell { display: flex; min-height: 100vh; }
 .content { flex: 1; }
-.topbar { display: none; }
-.main { padding: 28px; max-width: 1200px; margin: 0 auto; }
+.main { padding: 28px; max-width: 1240px; margin: 0 auto; }
+.backdrop { display: none; }
 
 @media (max-width: 860px) {
-  .topbar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
-  }
   .main { padding: 18px 14px; }
+  .backdrop { display: block; position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / 35%); }
 }
 </style>

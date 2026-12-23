@@ -1,50 +1,77 @@
 <script setup lang="ts">
+import type { IconName } from '~/components/AppIcon.vue'
+
 defineProps<{ open?: boolean }>()
 
-const links = [
-  { to: '/', label: 'Dashboard', icon: '▦' },
-  { to: '/products', label: 'Products', icon: '☰' },
+interface NavLink { to: string, label: string, icon: IconName }
+
+// Menu sections. Add a page here and in app/pages/ to show it in the sidebar.
+const sections: { title: string, links: NavLink[] }[] = [
+  {
+    title: 'Overview',
+    links: [
+      { to: '/', label: 'Dashboard', icon: 'dashboard' },
+      { to: '/analytics', label: 'Analytics', icon: 'chart' },
+    ],
+  },
+  {
+    title: 'Store',
+    links: [
+      { to: '/orders', label: 'Orders', icon: 'cart' },
+      { to: '/products', label: 'Products', icon: 'box' },
+      { to: '/categories', label: 'Categories', icon: 'tag' },
+      { to: '/customers', label: 'Customers', icon: 'users' },
+    ],
+  },
+  {
+    title: 'Account',
+    links: [{ to: '/settings', label: 'Settings', icon: 'settings' }],
+  },
 ]
 </script>
 
 <template>
   <aside class="sidebar" :class="{ open }">
-    <div class="brand">
+    <NuxtLink to="/" class="brand">
       <span class="logo">A</span>
       <strong>Admin</strong>
-    </div>
-    <nav>
-      <NuxtLink
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        class="link"
-        :exact-active-class="link.to === '/' ? 'active' : undefined"
-        :active-class="link.to === '/' ? undefined : 'active'"
-      >
-        <span aria-hidden="true">{{ link.icon }}</span>
-        {{ link.label }}
-      </NuxtLink>
+    </NuxtLink>
+    <nav aria-label="Main">
+      <div v-for="section in sections" :key="section.title" class="section">
+        <p class="section-title">{{ section.title }}</p>
+        <NuxtLink
+          v-for="link in section.links"
+          :key="link.to"
+          :to="link.to"
+          class="link"
+          :exact-active-class="link.to === '/' ? 'active' : undefined"
+          :active-class="link.to === '/' ? undefined : 'active'"
+        >
+          <AppIcon :name="link.icon" />
+          {{ link.label }}
+        </NuxtLink>
+      </div>
     </nav>
-    <p class="note muted">Data: DummyJSON</p>
+    <p class="note muted">Products: DummyJSON · Orders: sample data</p>
   </aside>
 </template>
 
 <style scoped>
 .sidebar {
-  width: 220px;
+  width: 232px;
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 22px 14px;
+  gap: 20px;
+  padding: 20px 14px;
   background: var(--surface);
   border-right: 1px solid var(--border);
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow-y: auto;
 }
-.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-size: 17px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-size: 17px; color: var(--ink); text-decoration: none; }
 .logo {
   display: grid;
   place-items: center;
@@ -52,31 +79,33 @@ const links = [
   height: 32px;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--surface);
   font-weight: 700;
 }
-nav { display: grid; gap: 4px; }
+nav { display: grid; gap: 18px; }
+.section { display: grid; gap: 2px; }
+.section-title { margin: 0 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .link {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-radius: 8px;
   color: var(--ink);
   text-decoration: none;
 }
 .link:hover { background: var(--bg); }
 .link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.note { margin-top: auto; padding: 0 8px; font-size: 13px; }
+.note { margin-top: auto; padding: 0 8px; font-size: 12px; }
 
 @media (max-width: 860px) {
   .sidebar {
     position: fixed;
-    z-index: 10;
+    z-index: 30;
     transform: translateX(-100%);
     transition: transform 0.2s;
   }
-  .sidebar.open { transform: none; box-shadow: 0 0 40px rgb(0 0 0 / 25%); }
+  .sidebar.open { transform: none; box-shadow: var(--shadow-pop); }
 }
 
 @media (prefers-reduced-motion: reduce) {

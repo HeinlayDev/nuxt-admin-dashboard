@@ -113,3 +113,17 @@ describe('category helpers', () => {
     expect(formatCategory('home-decoration')).toBe('Home Decoration')
   })
 })
+
+describe('categoryStats', () => {
+  it('sums stock and value for each category', async () => {
+    const { categoryStats } = await import('~/utils/products')
+    const phones = categoryStats(products).find(c => c.id === 'smartphones')!
+    expect(phones).toMatchObject({
+      name: 'Smartphones',
+      productCount: 2,
+      stockUnits: 32, // 20 + 12
+      inventoryValue: 300 * 20 + 450 * 12,
+      lowStock: 0,
+    })
+  })
+})

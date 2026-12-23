@@ -1,0 +1,1610 @@
+[
+  {
+    "id": 1,
+    "number": "#1001",
+    "customerId": 9,
+    "date": "2026-07-01",
+    "status": "delivered",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 28,
+        "title": "Floor Lamp Arc",
+        "price": 101.82,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "number": "#1002",
+    "customerId": 3,
+    "date": "2026-07-03",
+    "status": "delivered",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 12,
+        "title": "Citrus Bloom",
+        "price": 72.39,
+        "quantity": 3
+      },
+      {
+        "productId": 7,
+        "title": "ThinkSlate T5",
+        "price": 968.93,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "number": "#1003",
+    "customerId": 8,
+    "date": "2026-07-06",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 13,
+        "title": "Oud Royale",
+        "price": 38.82,
+        "quantity": 3
+      },
+      {
+        "productId": 9,
+        "title": "Predator Lite 16",
+        "price": 1475.42,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "number": "#1004",
+    "customerId": 9,
+    "date": "2026-07-08",
+    "status": "delivered",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 26,
+        "title": "Ergo Office Chair",
+        "price": 335.75,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "number": "#1005",
+    "customerId": 5,
+    "date": "2026-07-13",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 11,
+        "title": "Bleu Midnight",
+        "price": 80.31,
+        "quantity": 2
+      },
+      {
+        "productId": 7,
+        "title": "ThinkSlate T5",
+        "price": 968.93,
+        "quantity": 2
+      },
+      {
+        "productId": 21,
+        "title": "Instant Ramen x5",
+        "price": 24.84,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "number": "#1006",
+    "customerId": 12,
+    "date": "2026-07-13",
+    "status": "delivered",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 18,
+        "title": "SPF 50 Sunscreen",
+        "price": 23.01,
+        "quantity": 3
+      },
+      {
+        "productId": 9,
+        "title": "Predator Lite 16",
+        "price": 1475.42,
+        "quantity": 2
+      },
+      {
+        "productId": 24,
+        "title": "Arabica Coffee Beans",
+        "price": 4.97,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "number": "#1007",
+    "customerId": 6,
+    "date": "2026-07-18",
+    "status": "processing",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 3,
+        "title": "iFruit 15 Mini",
+        "price": 332.75,
+        "quantity": 1
+      },
+      {
+        "productId": 25,
+        "title": "Oak Desk 120cm",
+        "price": 77.2,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "number": "#1008",
+    "customerId": 1,
+    "date": "2026-07-19",
+    "status": "delivered",
+    "paymentMethod": "Card",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 20,
+        "title": "Green Tea 100 bags",
+        "price": 3.49,
+        "quantity": 3
+      },
+      {
+        "productId": 15,
+        "title": "Hydra Gel Cream",
+        "price": 29.48,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "number": "#1009",
+    "customerId": 1,
+    "date": "2026-07-23",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 4,
+        "title": "Redwave Note 9",
+        "price": 794.94,
+        "quantity": 2
+      },
+      {
+        "productId": 10,
+        "title": "Inspira 15",
+        "price": 1367.33,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "number": "#1010",
+    "customerId": 17,
+    "date": "2026-07-25",
+    "status": "shipped",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 28,
+        "title": "Floor Lamp Arc",
+        "price": 101.82,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "number": "#1011",
+    "customerId": 20,
+    "date": "2026-07-27",
+    "status": "pending",
+    "paymentMethod": "Bank transfer",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 18,
+        "title": "SPF 50 Sunscreen",
+        "price": 23.01,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "number": "#1012",
+    "customerId": 10,
+    "date": "2026-07-28",
+    "status": "cancelled",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 30,
+        "title": "Bonsai Planter",
+        "price": 12.32,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "number": "#1013",
+    "customerId": 5,
+    "date": "2026-07-31",
+    "status": "cancelled",
+    "paymentMethod": "PayPal",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 31,
+        "title": "Wall Clock Minimal",
+        "price": 36.53,
+        "quantity": 2
+      },
+      {
+        "productId": 3,
+        "title": "iFruit 15 Mini",
+        "price": 332.75,
+        "quantity": 1
+      },
+      {
+        "productId": 24,
+        "title": "Arabica Coffee Beans",
+        "price": 4.97,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "number": "#1014",
+    "customerId": 20,
+    "date": "2026-08-04",
+    "status": "cancelled",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 9,
+        "title": "Predator Lite 16",
+        "price": 1475.42,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "number": "#1015",
+    "customerId": 15,
+    "date": "2026-08-07",
+    "status": "shipped",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 23,
+        "title": "Matcha Powder 100g",
+        "price": 5.87,
+        "quantity": 2
+      },
+      {
+        "productId": 7,
+        "title": "ThinkSlate T5",
+        "price": 968.93,
+        "quantity": 3
+      },
+      {
+        "productId": 10,
+        "title": "Inspira 15",
+        "price": 1367.33,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "number": "#1016",
+    "customerId": 19,
+    "date": "2026-08-07",
+    "status": "pending",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 3,
+        "title": "iFruit 15 Mini",
+        "price": 332.75,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "number": "#1017",
+    "customerId": 8,
+    "date": "2026-08-10",
+    "status": "pending",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 23,
+        "title": "Matcha Powder 100g",
+        "price": 5.87,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "number": "#1018",
+    "customerId": 16,
+    "date": "2026-08-13",
+    "status": "shipped",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 17,
+        "title": "Gentle Foam Cleanser",
+        "price": 31.92,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "number": "#1019",
+    "customerId": 4,
+    "date": "2026-08-17",
+    "status": "pending",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 19,
+        "title": "Jasmine Rice 5kg",
+        "price": 21.32,
+        "quantity": 2
+      },
+      {
+        "productId": 16,
+        "title": "Vitamin C Serum",
+        "price": 25.87,
+        "quantity": 2
+      },
+      {
+        "productId": 8,
+        "title": "ZenWork 13",
+        "price": 1361.37,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "number": "#1020",
+    "customerId": 4,
+    "date": "2026-08-18",
+    "status": "delivered",
+    "paymentMethod": "Card",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 15,
+        "title": "Hydra Gel Cream",
+        "price": 29.48,
+        "quantity": 3
+      },
+      {
+        "productId": 28,
+        "title": "Floor Lamp Arc",
+        "price": 101.82,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "number": "#1021",
+    "customerId": 7,
+    "date": "2026-08-22",
+    "status": "processing",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 26,
+        "title": "Ergo Office Chair",
+        "price": 335.75,
+        "quantity": 1
+      },
+      {
+        "productId": 28,
+        "title": "Floor Lamp Arc",
+        "price": 101.82,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "number": "#1022",
+    "customerId": 3,
+    "date": "2026-08-23",
+    "status": "processing",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 9,
+        "title": "Predator Lite 16",
+        "price": 1475.42,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "number": "#1023",
+    "customerId": 16,
+    "date": "2026-08-25",
+    "status": "delivered",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 18,
+        "title": "SPF 50 Sunscreen",
+        "price": 23.01,
+        "quantity": 1
+      },
+      {
+        "productId": 27,
+        "title": "Bookshelf 5-tier",
+        "price": 394.26,
+        "quantity": 1
+      },
+      {
+        "productId": 1,
+        "title": "Galaxy Nova 12",
+        "price": 1152.08,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "number": "#1024",
+    "customerId": 13,
+    "date": "2026-08-28",
+    "status": "pending",
+    "paymentMethod": "Bank transfer",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 6,
+        "title": "AirBook 14",
+        "price": 1124.19,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "number": "#1025",
+    "customerId": 16,
+    "date": "2026-08-31",
+    "status": "delivered",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 23,
+        "title": "Matcha Powder 100g",
+        "price": 5.87,
+        "quantity": 3
+      },
+      {
+        "productId": 31,
+        "title": "Wall Clock Minimal",
+        "price": 36.53,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "number": "#1026",
+    "customerId": 18,
+    "date": "2026-09-02",
+    "status": "delivered",
+    "paymentMethod": "Card",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 31,
+        "title": "Wall Clock Minimal",
+        "price": 36.53,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "number": "#1027",
+    "customerId": 17,
+    "date": "2026-09-04",
+    "status": "delivered",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 19,
+        "title": "Jasmine Rice 5kg",
+        "price": 21.32,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "number": "#1028",
+    "customerId": 20,
+    "date": "2026-09-08",
+    "status": "pending",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 28,
+        "title": "Floor Lamp Arc",
+        "price": 101.82,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "number": "#1029",
+    "customerId": 19,
+    "date": "2026-09-10",
+    "status": "processing",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 31,
+        "title": "Wall Clock Minimal",
+        "price": 36.53,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "number": "#1030",
+    "customerId": 11,
+    "date": "2026-09-12",
+    "status": "delivered",
+    "paymentMethod": "PayPal",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 19,
+        "title": "Jasmine Rice 5kg",
+        "price": 21.32,
+        "quantity": 2
+      },
+      {
+        "productId": 17,
+        "title": "Gentle Foam Cleanser",
+        "price": 31.92,
+        "quantity": 1
+      },
+      {
+        "productId": 11,
+        "title": "Bleu Midnight",
+        "price": 80.31,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "number": "#1031",
+    "customerId": 15,
+    "date": "2026-09-15",
+    "status": "shipped",
+    "paymentMethod": "Bank transfer",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 22,
+        "title": "Coconut Milk 400ml",
+        "price": 22.4,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "number": "#1032",
+    "customerId": 7,
+    "date": "2026-09-16",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 20,
+        "title": "Green Tea 100 bags",
+        "price": 3.49,
+        "quantity": 1
+      },
+      {
+        "productId": 19,
+        "title": "Jasmine Rice 5kg",
+        "price": 21.32,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "number": "#1033",
+    "customerId": 10,
+    "date": "2026-09-20",
+    "status": "shipped",
+    "paymentMethod": "PayPal",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 29,
+        "title": "Ceramic Vase Set",
+        "price": 12.93,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "number": "#1034",
+    "customerId": 18,
+    "date": "2026-09-23",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 10,
+        "title": "Inspira 15",
+        "price": 1367.33,
+        "quantity": 3
+      },
+      {
+        "productId": 20,
+        "title": "Green Tea 100 bags",
+        "price": 3.49,
+        "quantity": 3
+      },
+      {
+        "productId": 26,
+        "title": "Ergo Office Chair",
+        "price": 335.75,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "number": "#1035",
+    "customerId": 5,
+    "date": "2026-09-24",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 4,
+        "title": "Redwave Note 9",
+        "price": 794.94,
+        "quantity": 1
+      },
+      {
+        "productId": 29,
+        "title": "Ceramic Vase Set",
+        "price": 12.93,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "number": "#1036",
+    "customerId": 9,
+    "date": "2026-09-28",
+    "status": "processing",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 23,
+        "title": "Matcha Powder 100g",
+        "price": 5.87,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "number": "#1037",
+    "customerId": 9,
+    "date": "2026-09-29",
+    "status": "cancelled",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 21,
+        "title": "Instant Ramen x5",
+        "price": 24.84,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "number": "#1038",
+    "customerId": 15,
+    "date": "2026-10-02",
+    "status": "processing",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 21,
+        "title": "Instant Ramen x5",
+        "price": 24.84,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "number": "#1039",
+    "customerId": 18,
+    "date": "2026-10-04",
+    "status": "processing",
+    "paymentMethod": "Card",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 31,
+        "title": "Wall Clock Minimal",
+        "price": 36.53,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "number": "#1040",
+    "customerId": 7,
+    "date": "2026-10-08",
+    "status": "shipped",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 5,
+        "title": "Nokira X20",
+        "price": 866.56,
+        "quantity": 2
+      },
+      {
+        "productId": 14,
+        "title": "Rose Water Mist",
+        "price": 116.53,
+        "quantity": 2
+      },
+      {
+        "productId": 2,
+        "title": "Pixelate 8",
+        "price": 383.72,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "number": "#1041",
+    "customerId": 6,
+    "date": "2026-10-10",
+    "status": "processing",
+    "paymentMethod": "PayPal",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 29,
+        "title": "Ceramic Vase Set",
+        "price": 12.93,
+        "quantity": 3
+      },
+      {
+        "productId": 28,
+        "title": "Floor Lamp Arc",
+        "price": 101.82,
+        "quantity": 3
+      },
+      {
+        "productId": 14,
+        "title": "Rose Water Mist",
+        "price": 116.53,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "number": "#1042",
+    "customerId": 14,
+    "date": "2026-10-11",
+    "status": "cancelled",
+    "paymentMethod": "PayPal",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 24,
+        "title": "Arabica Coffee Beans",
+        "price": 4.97,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "number": "#1043",
+    "customerId": 15,
+    "date": "2026-10-14",
+    "status": "processing",
+    "paymentMethod": "Bank transfer",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 4,
+        "title": "Redwave Note 9",
+        "price": 794.94,
+        "quantity": 1
+      },
+      {
+        "productId": 13,
+        "title": "Oud Royale",
+        "price": 38.82,
+        "quantity": 2
+      },
+      {
+        "productId": 28,
+        "title": "Floor Lamp Arc",
+        "price": 101.82,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "number": "#1044",
+    "customerId": 13,
+    "date": "2026-10-16",
+    "status": "processing",
+    "paymentMethod": "Bank transfer",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 1,
+        "title": "Galaxy Nova 12",
+        "price": 1152.08,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "number": "#1045",
+    "customerId": 18,
+    "date": "2026-10-19",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 12,
+        "title": "Citrus Bloom",
+        "price": 72.39,
+        "quantity": 3
+      },
+      {
+        "productId": 21,
+        "title": "Instant Ramen x5",
+        "price": 24.84,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "number": "#1046",
+    "customerId": 20,
+    "date": "2026-10-21",
+    "status": "pending",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 6,
+        "title": "AirBook 14",
+        "price": 1124.19,
+        "quantity": 2
+      },
+      {
+        "productId": 19,
+        "title": "Jasmine Rice 5kg",
+        "price": 21.32,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "number": "#1047",
+    "customerId": 19,
+    "date": "2026-10-26",
+    "status": "delivered",
+    "paymentMethod": "PayPal",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 14,
+        "title": "Rose Water Mist",
+        "price": 116.53,
+        "quantity": 3
+      },
+      {
+        "productId": 20,
+        "title": "Green Tea 100 bags",
+        "price": 3.49,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "number": "#1048",
+    "customerId": 7,
+    "date": "2026-10-26",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 14,
+        "title": "Rose Water Mist",
+        "price": 116.53,
+        "quantity": 3
+      },
+      {
+        "productId": 1,
+        "title": "Galaxy Nova 12",
+        "price": 1152.08,
+        "quantity": 3
+      },
+      {
+        "productId": 17,
+        "title": "Gentle Foam Cleanser",
+        "price": 31.92,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "number": "#1049",
+    "customerId": 10,
+    "date": "2026-10-29",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 30,
+        "title": "Bonsai Planter",
+        "price": 12.32,
+        "quantity": 2
+      },
+      {
+        "productId": 11,
+        "title": "Bleu Midnight",
+        "price": 80.31,
+        "quantity": 3
+      },
+      {
+        "productId": 20,
+        "title": "Green Tea 100 bags",
+        "price": 3.49,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "number": "#1050",
+    "customerId": 14,
+    "date": "2026-11-01",
+    "status": "processing",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 23,
+        "title": "Matcha Powder 100g",
+        "price": 5.87,
+        "quantity": 3
+      },
+      {
+        "productId": 10,
+        "title": "Inspira 15",
+        "price": 1367.33,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "number": "#1051",
+    "customerId": 14,
+    "date": "2026-11-05",
+    "status": "processing",
+    "paymentMethod": "Bank transfer",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 10,
+        "title": "Inspira 15",
+        "price": 1367.33,
+        "quantity": 1
+      },
+      {
+        "productId": 13,
+        "title": "Oud Royale",
+        "price": 38.82,
+        "quantity": 2
+      },
+      {
+        "productId": 18,
+        "title": "SPF 50 Sunscreen",
+        "price": 23.01,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "number": "#1052",
+    "customerId": 6,
+    "date": "2026-11-06",
+    "status": "cancelled",
+    "paymentMethod": "Card",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 22,
+        "title": "Coconut Milk 400ml",
+        "price": 22.4,
+        "quantity": 3
+      },
+      {
+        "productId": 7,
+        "title": "ThinkSlate T5",
+        "price": 968.93,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "number": "#1053",
+    "customerId": 8,
+    "date": "2026-11-10",
+    "status": "shipped",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 21,
+        "title": "Instant Ramen x5",
+        "price": 24.84,
+        "quantity": 1
+      },
+      {
+        "productId": 20,
+        "title": "Green Tea 100 bags",
+        "price": 3.49,
+        "quantity": 1
+      },
+      {
+        "productId": 11,
+        "title": "Bleu Midnight",
+        "price": 80.31,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "number": "#1054",
+    "customerId": 3,
+    "date": "2026-11-10",
+    "status": "delivered",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 8,
+        "title": "ZenWork 13",
+        "price": 1361.37,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "number": "#1055",
+    "customerId": 1,
+    "date": "2026-11-15",
+    "status": "processing",
+    "paymentMethod": "Card",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 7,
+        "title": "ThinkSlate T5",
+        "price": 968.93,
+        "quantity": 2
+      },
+      {
+        "productId": 23,
+        "title": "Matcha Powder 100g",
+        "price": 5.87,
+        "quantity": 2
+      },
+      {
+        "productId": 13,
+        "title": "Oud Royale",
+        "price": 38.82,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "number": "#1056",
+    "customerId": 15,
+    "date": "2026-11-15",
+    "status": "delivered",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 26,
+        "title": "Ergo Office Chair",
+        "price": 335.75,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "number": "#1057",
+    "customerId": 18,
+    "date": "2026-11-18",
+    "status": "delivered",
+    "paymentMethod": "Bank transfer",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 5,
+        "title": "Nokira X20",
+        "price": 866.56,
+        "quantity": 2
+      },
+      {
+        "productId": 26,
+        "title": "Ergo Office Chair",
+        "price": 335.75,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "number": "#1058",
+    "customerId": 16,
+    "date": "2026-11-22",
+    "status": "delivered",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 29,
+        "title": "Ceramic Vase Set",
+        "price": 12.93,
+        "quantity": 3
+      },
+      {
+        "productId": 17,
+        "title": "Gentle Foam Cleanser",
+        "price": 31.92,
+        "quantity": 2
+      },
+      {
+        "productId": 14,
+        "title": "Rose Water Mist",
+        "price": 116.53,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "number": "#1059",
+    "customerId": 15,
+    "date": "2026-11-23",
+    "status": "shipped",
+    "paymentMethod": "Card",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 9,
+        "title": "Predator Lite 16",
+        "price": 1475.42,
+        "quantity": 2
+      },
+      {
+        "productId": 25,
+        "title": "Oak Desk 120cm",
+        "price": 77.2,
+        "quantity": 3
+      },
+      {
+        "productId": 17,
+        "title": "Gentle Foam Cleanser",
+        "price": 31.92,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "number": "#1060",
+    "customerId": 5,
+    "date": "2026-11-25",
+    "status": "processing",
+    "paymentMethod": "PayPal",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 11,
+        "title": "Bleu Midnight",
+        "price": 80.31,
+        "quantity": 3
+      },
+      {
+        "productId": 29,
+        "title": "Ceramic Vase Set",
+        "price": 12.93,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "number": "#1061",
+    "customerId": 14,
+    "date": "2026-11-30",
+    "status": "pending",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 23,
+        "title": "Matcha Powder 100g",
+        "price": 5.87,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "number": "#1062",
+    "customerId": 19,
+    "date": "2026-12-02",
+    "status": "delivered",
+    "paymentMethod": "Card",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 14,
+        "title": "Rose Water Mist",
+        "price": 116.53,
+        "quantity": 1
+      },
+      {
+        "productId": 2,
+        "title": "Pixelate 8",
+        "price": 383.72,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "number": "#1063",
+    "customerId": 13,
+    "date": "2026-12-04",
+    "status": "shipped",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 31,
+        "title": "Wall Clock Minimal",
+        "price": 36.53,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "number": "#1064",
+    "customerId": 1,
+    "date": "2026-12-06",
+    "status": "delivered",
+    "paymentMethod": "Cash on delivery",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 9,
+        "title": "Predator Lite 16",
+        "price": 1475.42,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "number": "#1065",
+    "customerId": 18,
+    "date": "2026-12-10",
+    "status": "delivered",
+    "paymentMethod": "Card",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 26,
+        "title": "Ergo Office Chair",
+        "price": 335.75,
+        "quantity": 1
+      },
+      {
+        "productId": 13,
+        "title": "Oud Royale",
+        "price": 38.82,
+        "quantity": 2
+      },
+      {
+        "productId": 24,
+        "title": "Arabica Coffee Beans",
+        "price": 4.97,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "number": "#1066",
+    "customerId": 15,
+    "date": "2026-12-12",
+    "status": "cancelled",
+    "paymentMethod": "PayPal",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 22,
+        "title": "Coconut Milk 400ml",
+        "price": 22.4,
+        "quantity": 3
+      },
+      {
+        "productId": 1,
+        "title": "Galaxy Nova 12",
+        "price": 1152.08,
+        "quantity": 2
+      },
+      {
+        "productId": 3,
+        "title": "iFruit 15 Mini",
+        "price": 332.75,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "number": "#1067",
+    "customerId": 13,
+    "date": "2026-12-14",
+    "status": "processing",
+    "paymentMethod": "Bank transfer",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 11,
+        "title": "Bleu Midnight",
+        "price": 80.31,
+        "quantity": 2
+      },
+      {
+        "productId": 7,
+        "title": "ThinkSlate T5",
+        "price": 968.93,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "number": "#1068",
+    "customerId": 18,
+    "date": "2026-12-16",
+    "status": "shipped",
+    "paymentMethod": "Card",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 16,
+        "title": "Vitamin C Serum",
+        "price": 25.87,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "number": "#1069",
+    "customerId": 7,
+    "date": "2026-12-18",
+    "status": "pending",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 3,
+        "title": "iFruit 15 Mini",
+        "price": 332.75,
+        "quantity": 3
+      },
+      {
+        "productId": 25,
+        "title": "Oak Desk 120cm",
+        "price": 77.2,
+        "quantity": 1
+      },
+      {
+        "productId": 31,
+        "title": "Wall Clock Minimal",
+        "price": 36.53,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "number": "#1070",
+    "customerId": 19,
+    "date": "2026-12-20",
+    "status": "pending",
+    "paymentMethod": "PayPal",
+    "shipping": 9.99,
+    "items": [
+      {
+        "productId": 16,
+        "title": "Vitamin C Serum",
+        "price": 25.87,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "number": "#1071",
+    "customerId": 4,
+    "date": "2026-12-22",
+    "status": "shipped",
+    "paymentMethod": "PayPal",
+    "shipping": 4.99,
+    "items": [
+      {
+        "productId": 25,
+        "title": "Oak Desk 120cm",
+        "price": 77.2,
+        "quantity": 1
+      },
+      {
+        "productId": 12,
+        "title": "Citrus Bloom",
+        "price": 72.39,
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "number": "#1072",
+    "customerId": 7,
+    "date": "2026-12-22",
+    "status": "processing",
+    "paymentMethod": "Card",
+    "shipping": 0,
+    "items": [
+      {
+        "productId": 1,
+        "title": "Galaxy Nova 12",
+        "price": 1152.08,
+        "quantity": 3
+      },
+      {
+        "productId": 30,
+        "title": "Bonsai Planter",
+        "price": 12.32,
+        "quantity": 3
+      },
+      {
+        "productId": 10,
+        "title": "Inspira 15",
+        "price": 1367.33,
+        "quantity": 2
+      }
+    ]
+  }
+]

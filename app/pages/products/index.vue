@@ -8,6 +8,11 @@ const { data: products, status, error, refresh } = await useProducts()
 const table = useProductTable(products)
 // Destructure the refs so the template can use them directly (v-model needs refs).
 const { search, category, pageSize, page } = table
+
+// /products?category=laptops (from the Categories page) or ?q=... opens pre-filtered.
+const route = useRoute()
+if (typeof route.query.category === 'string') category.value = route.query.category
+if (typeof route.query.q === 'string') search.value = route.query.q
 </script>
 
 <template>

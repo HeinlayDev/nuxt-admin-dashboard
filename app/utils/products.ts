@@ -99,3 +99,29 @@ const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' 
 export function formatPrice(value: number): string {
   return usd.format(value)
 }
+
+export interface CategoryStats {
+  id: string // the category slug, e.g. 'home-decoration'
+  name: string
+  productCount: number
+  stockUnits: number
+  inventoryValue: number
+  averageRating: number
+  lowStock: number
+}
+
+export function categoryStats(products: Product[]): CategoryStats[] {
+  return getCategories(products).map((slug) => {
+    const inCategory = products.filter(p => p.category === slug)
+    const s = summarize(inCategory)
+    return {
+      id: slug,
+      name: formatCategory(slug),
+      productCount: s.totalProducts,
+      stockUnits: inCategory.reduce((sum, p) => sum + p.stock, 0),
+      inventoryValue: s.inventoryValue,
+      averageRating: s.averageRating,
+      lowStock: s.lowStock,
+    }
+  })
+}

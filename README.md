@@ -3,13 +3,20 @@
 A small admin dashboard built with **Nuxt 4, Vue 3 and TypeScript**, using the free
 [DummyJSON](https://dummyjson.com/docs/products) products API (no API key needed).
 
-- **Dashboard**: stat cards (products, inventory value, average rating, low stock),
-  a products-by-category bar chart, a stock-status donut chart and a top-rated list.
+- **Dashboard**: revenue, orders, customers and stock cards, a products-by-category bar chart,
+  a stock-status donut chart, recent orders and a top-rated list.
+- **Analytics**: revenue by month, orders by status, top products and top customers.
+- **Orders**: status tabs (pending, processing, shipped, delivered, cancelled), search, sorting,
+  pagination and an order page with items, totals, a progress timeline and the customer.
 - **Products**: table with search (name, brand, SKU), category filter, sortable columns,
-  rows-per-page and pagination.
-- **Product detail**: price, discount, rating, stock and SKU for one product.
-- Responsive layout with a sidebar (collapses into a menu on phones) and automatic dark mode.
-- Unit tests for the logic, the table composable and the components.
+  rows-per-page and pagination, plus a product page.
+- **Categories**: stock, inventory value and low-stock count per category, linked to the filtered product list.
+- **Customers**: search and sort by orders or money spent, plus a customer page with order history.
+- **Search**: one search box in the top bar that finds products, orders and customers.
+- **Settings**: edit the profile shown in the top bar and pick a light, dark or system theme.
+- Grouped sidebar (collapses into a menu on phones) and a top bar with search, notifications
+  (low stock and pending orders), theme switch and an account menu.
+- Unit tests for the logic, composables and components, and page tests that mount each page in Nuxt.
 
 Charts are plain HTML/CSS and SVG, with no chart library, so every line can be explained.
 
@@ -20,7 +27,11 @@ pnpm install
 pnpm dev            # http://localhost:3000, data from dummyjson.com
 ```
 
-Offline, or if the API is down, use the bundled sample data:
+Products come from DummyJSON. Orders and customers always come from bundled sample data in
+`app/data/`, because DummyJSON has no orders API (regenerate them with
+`python3 scripts/make-sample-data.py`).
+
+Offline, or if the API is down, use the bundled sample products too:
 
 ```bash
 NUXT_PUBLIC_USE_MOCK_DATA=true pnpm dev
@@ -40,33 +51,50 @@ NUXT_PUBLIC_USE_MOCK_DATA=true pnpm dev
 ```
 app/
   assets/css/main.css        design tokens (colours, radius) + base styles
-  components/                StatCard, BarChart, DonutChart, ProductTable,
-                             TablePagination, StockBadge, AppSidebar
+  components/                AppSidebar, AppTopbar, AppIcon, DataTable, ProductTable,
+                             TablePagination, StatCard, StatusBadge, StockBadge,
+                             BarChart, ColumnChart, DonutChart, OrderTimeline
   composables/
-    useProducts.ts           data access: API or sample data (only file that fetches)
-    useProductTable.ts       search / filter / sort / page state for the table
-  data/sample-products.json  offline sample data (made by scripts/make-sample-data.py)
-  layouts/default.vue        sidebar + main area
+    useProducts.ts           products: DummyJSON API or sample data
+    useStore.ts              orders and customers (sample data)
+    useListTable.ts          generic search / filter / sort / page state for any table
+    useProductTable.ts       the same for the products table
+    useTheme.ts              light / dark / system theme
+    useProfile.ts            the admin name and email in the top bar
+  data/                      sample products, orders and customers
+  layouts/default.vue        sidebar + top bar + main area
   pages/
     index.vue                dashboard
-    products/index.vue       product table
-    products/[id].vue        product detail
-  types/product.ts           Product type and friends
-  utils/products.ts          pure functions: filter, sort, paginate, summarize, format
+    analytics.vue            charts
+    orders/index.vue         orders table      orders/[id].vue     order page
+    products/index.vue       products table    products/[id].vue   product page
+    customers/index.vue      customers table   customers/[id].vue  customer page
+    categories.vue           category table
+    search.vue               search results
+    settings.vue             profile and theme
+  plugins/theme.client.ts    restores the saved theme on start
+  types/                     Product, Order, Customer types
+  utils/
+    products.ts              pure functions for products and categories
+    orders.ts                pure functions for orders, revenue and customers
 tests/
   unit/                      utils + composable tests
   components/                component tests with @vue/test-utils
+  nuxt/                      page tests with @nuxt/test-utils (pages run inside Nuxt)
 ```
 
 ## How it fits together
 
-1. `useProducts()` loads every product once (`/products?limit=0`) with `useAsyncData`,
+1. `useProducts()`, `useOrders()` and `useCustomers()` load each data set once (`/products?limit=0`) with `useAsyncData`,
    so the page works with SSR and the data is cached.
 2. `useProductTable(products)` keeps the table state in refs and builds
    `filtered → sorted → paged` rows with `computed`. Changing the search or filter
    resets to page 1.
-3. Components only receive props and emit events (`ProductTable` emits `sort`,
+   `useListTable(rows, options)` does the same for any list (orders, customers, categories).
+3. Components only receive props and emit events (`DataTable` emits `sort`,
    `TablePagination` emits `update:page`), so they are easy to test and reuse.
+   `DataTable` takes a list of columns and lets each page draw special cells with slots
+   such as `#cell-status`.
 4. All number crunching lives in `utils/products.ts` as pure functions.
 
 ## Testing: why Vitest and not Jest
@@ -77,6 +105,13 @@ same config and understands `.vue` files, TypeScript and ES modules without extr
 Jest would need Babel or ts-jest plus a Vue transformer to do the same, and those lag
 behind Vue 3.5 and Nuxt 4. Vitest is also what the Nuxt team recommends.
 
+There are two groups of tests, both run by `pnpm test`:
+
+- **unit**: plain functions, composables and components (happy-dom, no Nuxt).
+- **nuxt**: each page mounted inside a real Nuxt app with `mountSuspended` from
+  `@nuxt/test-utils`, using the sample data. For example, the orders test clicks the
+  Cancelled tab and checks that only cancelled orders are left.
+
 ```bash
 pnpm test
 ```
@@ -85,8 +120,10 @@ pnpm test
 
 - Add create / edit / delete with DummyJSON's `POST /products/add`, `PUT` and `DELETE`
   (DummyJSON simulates them and does not really save).
-- Move search, filter and page into the URL query so a filtered view can be shared.
-- Add a users or orders page (`/users`, `/carts`) and a login page (`/auth/login`).
+- Move search, filter and page into the URL query so every filtered view can be shared.
+- Load customers from DummyJSON `/users` and orders from `/carts` instead of sample data.
+- Add a login page (`/auth/login`) and protect the pages with route middleware.
+- Let admins change an order's status from the order page.
 - Swap the hand-made charts for a library such as Chart.js if you need tooltips.
 - Add Pinia if several pages start sharing state.
 - Add e2e tests with Playwright.
